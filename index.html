@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="es" data-theme="claro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#eef2f7">
+<title>Cámaras de playa · Lima y el litoral peruano</title>
+<style>
+:root{
+  --fondo:#eef2f7; --tarjeta:#ffffff; --texto:#0f172a; --gris:#64748b;
+  --acento:#0e7490; --acento-fuerte:#155e75; --acento-suave:#cffafe;
+  --borde:#e2e8f0; --chip:#f1f5f9; --cabecera:rgba(255,255,255,.94);
+  --sombra:0 8px 26px rgba(15,23,42,.14); --sombra-suave:0 2px 10px rgba(15,23,42,.08);
+  --vivo:#dc2626; --captura:#0284c7; --aviso:#fef3c7; --aviso-borde:#fcd34d; --aviso-texto:#78350f;
+}
+html[data-theme="oscuro"]{
+  --fondo:#0b1220; --tarjeta:#141d2f; --texto:#e8eef8; --gris:#94a3b8;
+  --acento:#22d3ee; --acento-fuerte:#67e8f9; --acento-suave:#0e3a45;
+  --borde:#243044; --chip:#1c2740; --cabecera:rgba(11,18,32,.94);
+  --sombra:0 8px 26px rgba(0,0,0,.55); --sombra-suave:0 2px 10px rgba(0,0,0,.4);
+  --aviso:#3b2f0b; --aviso-borde:#a16207; --aviso-texto:#fde68a;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  font-size:17px;line-height:1.4;color:var(--texto);background:var(--fondo);
+  transition:background-color .25s ease,color .25s ease;
+  padding-bottom:calc(28px + env(safe-area-inset-bottom));
+}
+button,input{font-family:inherit}
+a{color:var(--acento)}
+
+/* cabecera */
+#cabecera{
+  position:sticky;top:0;z-index:50;
+  padding:calc(10px + env(safe-area-inset-top)) 14px 10px;
+  background:var(--cabecera);-webkit-backdrop-filter:saturate(180%) blur(14px);
+  backdrop-filter:saturate(180%) blur(14px);
+  border-bottom:1px solid var(--borde);box-shadow:var(--sombra-suave);
+}
+.fila-titulo{display:flex;align-items:center;gap:10px}
+.fila-titulo h1{margin:0;font-size:1.15rem;font-weight:750;letter-spacing:.1px;flex:1 1 auto}
+#sub{margin:2px 0 0;font-size:.76rem;color:var(--gris);font-weight:500}
+#btnTema{
+  flex:0 0 auto;width:44px;height:44px;border-radius:14px;border:1px solid var(--borde);
+  background:var(--chip);color:var(--texto);font-size:1.15rem;line-height:1;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
+}
+#btnTema:active{transform:scale(.94)}
+.buscador{position:relative;margin-top:8px}
+.buscador input{
+  width:100%;height:42px;padding:0 14px 0 36px;border-radius:12px;border:1px solid var(--borde);
+  background:var(--chip);color:var(--texto);font-size:16px;outline:none;
+}
+.buscador input::placeholder{color:var(--gris)}
+.buscador svg{position:absolute;left:11px;top:11px;color:var(--gris)}
+.tabs{display:flex;gap:6px;margin-top:9px;background:var(--chip);border-radius:13px;padding:4px}
+.tab{
+  flex:1 1 0;border:0;background:transparent;color:var(--gris);font-size:.92rem;font-weight:650;
+  padding:9px 6px;border-radius:10px;cursor:pointer;
+}
+.tab.activo{background:var(--tarjeta);color:var(--acento-fuerte);box-shadow:var(--sombra-suave)}
+.chips{display:flex;gap:6px;margin-top:8px;overflow-x:auto;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  flex:0 0 auto;border:1px solid var(--borde);background:var(--tarjeta);color:var(--gris);
+  font-size:.8rem;font-weight:650;padding:7px 12px;border-radius:999px;cursor:pointer;
+}
+.chip.activo{background:var(--acento);border-color:var(--acento);color:#fff}
+
+/* contenido */
+main{padding:14px 14px 4px;max-width:760px;margin:0 auto}
+.zona-titulo{
+  display:flex;align-items:baseline;gap:8px;margin:18px 2px 8px;
+}
+.zona-titulo h2{margin:0;font-size:.95rem;font-weight:750;letter-spacing:.2px;text-transform:uppercase;color:var(--acento-fuerte)}
+.zona-titulo span{font-size:.78rem;color:var(--gris);font-weight:600}
+.zona-titulo:first-child{margin-top:2px}
+
+.distrito{margin:14px 0 4px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.distrito h3{margin:0;font-size:1.02rem;font-weight:700}
+.distrito .n{font-size:.75rem;color:var(--gris);font-weight:650}
+.distrito .playas{font-size:.75rem;color:var(--acento);font-weight:650}
+
+.rejilla{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:560px){.rejilla{grid-template-columns:1fr 1fr}}
+
+.cam{
+  display:flex;gap:11px;align-items:stretch;width:100%;text-align:left;
+  background:var(--tarjeta);border:1px solid var(--borde);border-radius:16px;
+  padding:9px;box-shadow:var(--sombra-suave);cursor:pointer;color:inherit;
+  transition:transform .12s ease;
+}
+.cam:active{transform:scale(.985)}
+.mini{
+  position:relative;flex:0 0 108px;width:108px;height:78px;border-radius:11px;overflow:hidden;
+  background:linear-gradient(160deg,#94a3b8,#cbd5e1);
+}
+html[data-theme="oscuro"] .mini{background:linear-gradient(160deg,#1e293b,#334155)}
+.mini img{width:100%;height:100%;object-fit:cover;display:block}
+.mini .punto{
+  position:absolute;top:6px;left:6px;display:flex;align-items:center;gap:4px;
+  background:rgba(15,23,42,.72);color:#fff;font-size:.6rem;font-weight:750;
+  letter-spacing:.4px;padding:2px 6px;border-radius:999px;text-transform:uppercase;
+}
+.mini .punto i{width:6px;height:6px;border-radius:50%;background:var(--vivo);display:block}
+.mini .punto.cap i{background:#38bdf8}
+.cam-txt{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:3px}
+.cam-txt strong{font-size:.98rem;font-weight:700;line-height:1.25}
+.cam-txt small{font-size:.76rem;color:var(--gris);font-weight:600}
+.cam-txt em{font-size:.7rem;color:var(--acento);font-style:normal;font-weight:700;letter-spacing:.2px}
+
+.vacio{
+  border:1px dashed var(--borde);border-radius:14px;padding:11px 13px;
+  font-size:.82rem;color:var(--gris);background:var(--tarjeta);
+}
+.vacio b{color:var(--texto);font-weight:700}
+
+.aviso{
+  background:var(--aviso);border:1px solid var(--aviso-borde);color:var(--aviso-texto);
+  border-radius:14px;padding:11px 13px;font-size:.82rem;margin:14px 0 0;
+}
+.pie{
+  max-width:760px;margin:22px auto 0;padding:0 16px;font-size:.78rem;color:var(--gris);line-height:1.5;
+}
+.pie h4{margin:16px 0 4px;font-size:.8rem;color:var(--texto);letter-spacing:.2px;text-transform:uppercase}
+.pie p{margin:0 0 8px}
+.pie a{font-weight:650}
+.sinres{font-size:.9rem;color:var(--gris);padding:22px 4px}
+
+/* ficha (panel) */
+#ficha{
+  position:fixed;inset:0;z-index:200;display:none;
+  background:rgba(9,14,26,.62);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+}
+#ficha.abierta{display:flex;align-items:flex-end;justify-content:center}
+.caja{
+  background:var(--tarjeta);width:100%;max-width:720px;max-height:94vh;overflow:auto;
+  border-radius:20px 20px 0 0;padding:14px 14px calc(16px + env(safe-area-inset-bottom));
+  box-shadow:var(--sombra);
+}
+@media(min-width:640px){#ficha.abierta{align-items:center}.caja{border-radius:20px}}
+.caja-cab{display:flex;align-items:flex-start;gap:10px}
+.caja-cab h3{margin:0;font-size:1.1rem;font-weight:750;flex:1 1 auto;line-height:1.25}
+.caja-cab p{margin:2px 0 0;font-size:.78rem;color:var(--gris);font-weight:600}
+#cerrar{
+  flex:0 0 auto;width:40px;height:40px;border-radius:12px;border:1px solid var(--borde);
+  background:var(--chip);color:var(--texto);font-size:1.1rem;cursor:pointer;
+}
+.marco{
+  position:relative;margin-top:11px;border-radius:14px;overflow:hidden;background:#0b1220;
+  aspect-ratio:16/10;
+}
+.marco iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.marco img{width:100%;height:100%;object-fit:cover;display:block}
+.nota{margin:10px 0 0;font-size:.8rem;color:var(--gris)}
+.botones{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.btn{
+  flex:1 1 auto;min-width:150px;text-align:center;text-decoration:none;
+  background:var(--acento);color:#fff;font-weight:700;font-size:.9rem;
+  padding:12px 14px;border-radius:12px;border:0;cursor:pointer;
+}
+.btn.sec{background:var(--chip);color:var(--texto);border:1px solid var(--borde)}
+</style>
+</head>
+<body>
+
+<header id="cabecera">
+  <div class="fila-titulo">
+    <div style="flex:1 1 auto">
+      <h1>Cámaras de playa</h1>
+      <p id="sub">Lima y el litoral peruano · revisadas hoy, 25 dic 2026, 1:34 p.m.</p>
+    </div>
+    <button id="btnTema" aria-label="Cambiar tema">🌙</button>
+  </div>
+  <div class="buscador">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+    <input id="buscar" type="search" placeholder="Buscar playa o distrito" autocomplete="off">
+  </div>
+  <div class="tabs" role="tablist">
+    <button class="tab activo" data-zona="lima" role="tab">Lima</button>
+    <button class="tab" data-zona="peru" role="tab">Resto del Perú</button>
+  </div>
+  <div class="chips" id="chips">
+    <button class="chip activo" data-tipo="todas">Todas</button>
+    <button class="chip" data-tipo="vivo">Vista previa</button>
+    <button class="chip" data-tipo="captura">Capturas</button>
+  </div>
+</header>
+
+<main id="contenido"></main>
+
+<div class="pie">
+  <div class="aviso" id="avisoCaidas"></div>
+  <h4>Cómo se ven</h4>
+  <p>Las cámaras de <b>Mis Olas</b> se abren aquí dentro con una vista previa de unos 40 segundos; después Mis Olas pide entrar a su Panel Web para seguir viendo. Las de <b>SkylineWebcams</b> no se pueden meter en otra página, así que se muestran como captura que se actualiza cada minuto y el botón abre la transmisión en su sitio.</p>
+  <h4>Fuentes</h4>
+  <p>Mis Olas · <a href="https://misolas.com/cameras" target="_blank" rel="noopener">misolas.com/cameras</a><br>
+  SkylineWebcams · <a href="https://www.skylinewebcams.com/es/webcam/peru.html" target="_blank" rel="noopener">skylinewebcams.com/peru</a></p>
+  <h4>Mar y oleaje</h4>
+  <p><a href="https://www.dhn.mil.pe/portal/metarea/costera" target="_blank" rel="noopener">Reporte meteo-marino de la DHN</a> · <a href="https://www.dhn.mil.pe/portal/avisos-especiales" target="_blank" rel="noopener">Avisos especiales</a></p>
+  <p style="margin-top:14px">Cada cámara de esta lista respondió hoy. Las que estaban caídas al revisar quedaron fuera.</p>
+</div>
+
+<section id="ficha" aria-hidden="true">
+  <div class="caja">
+    <div class="caja-cab">
+      <div style="flex:1 1 auto">
+        <h3 id="fNombre">—</h3>
+        <p id="fMeta">—</p>
+      </div>
+      <button id="cerrar" aria-label="Cerrar">✕</button>
+    </div>
+    <div class="marco" id="fMarco"></div>
+    <p class="nota" id="fNota"></p>
+    <div class="botones" id="fBotones"></div>
+  </div>
+</section>
+
+<script>
+/* ------------------------------------------------------------------
+   Cámaras verificadas el viernes 25 de diciembre de 2026, 1:34 p.m.
+   tipo "vivo"    = Mis Olas, se puede incrustar (vista previa ~40 s)
+   tipo "captura" = SkylineWebcams, captura que se refresca cada minuto
+------------------------------------------------------------------ */
+var CAMARAS = [
+  /* ---------- LIMA · Costa Verde ---------- */
+  {id:"chorrillos-herradura", nombre:"La Herradura", distrito:"Chorrillos", zona:"lima", tipo:"vivo", fuente:"Mis Olas",
+   pagina:"https://misolas.com/cameras/110484", foto:"https://cams.misolas.com/media/camaras/snapshots/110484_snapshot.jpg", playa:"La Herradura"},
+  {id:"chorrillos-herradura2", nombre:"La Herradura II", distrito:"Chorrillos", zona:"lima", tipo:"vivo", fuente:"Mis Olas",
+   pagina:"https://misolas.com/cameras/110485", foto:"https://cams.misolas.com/media/camaras/snapshots/110485_snapshot.jpg", playa:"La Herradura"},
+
+  {id:"barranco-barranquito", nombre:"Barranquito", distrito:"Barranco", zona:"lima", tipo:"vivo", fuente:"Mis Olas",
+   pagina:"https://misolas.com/cameras/107034", foto:"https://cams.misolas.com/media/camaras/snapshots/107034_snapshot.jpg", playa:"Barranquito"},
+  {id:"barranco-yuyos", nombre:"Los Yuyos", distrito:"Barranco", zona:"lima", tipo:"vivo", fuente:"Mis Olas",
+   pagina:"https://misolas.com/cameras/861498", foto:"https://cams.misolas.com/media/camaras/snapshots/861498_snapshot.jpg", playa:"Los Yuyos"},
+
+  {id:"miraflores-redondo", nombre:"Redondo", distrito:"Miraflores", zona:"lima", tipo:"vivo", fuente:"Mis Olas",
+   pagina:"https://misolas.com/cameras/108190", foto:"https://cams.misolas.com/media/camaras/snapshots/108190_snapshot.jpg", playa:"Redondo"},
+  {id:"miraflores-makaha", nombre:"Makaha", distrito:"Miraflores", zona:"lima", tipo:"vivo", fuente:"Mis Olas",
+   pagina:"https://misolas.com/cameras/107257", foto:"https://cams.misolas.com/media/camaras/snapshots/107257_snapshot.jpg", playa:"Makaha"},
+  {id:"miraflores-roquitas", nombre:"Punta Roquitas II", distrito:"Miraflores", zona:"lima", tipo:"vivo", fuente:"Mis Olas",
+   pagina:"https://misolas.com/cameras/109803", foto:"https://cams.misolas.com/media/camaras/snapshots/109803_snapshot.jpg", playa:"Punta Roquitas"},
+  {id:"miraflores-panoramica", nombre:"Panorámica de Miraflores", distrito:"Miraflores", zona:"lima", tipo:"captura", fuente:"SkylineWebcams",
+   pagina:"https://www.skylinewebcams.com/es/webcam/peru/lima/lima/panoramica-de-miraflores.html", foto:"https://cdn.skylinewebcams.com/live5485.jpg", playa:"Costa Verde"},
+
+  /* ---------- LIMA · sur ---------- */
+  {id:"ph-caballeros", nombre:"Caballeros", distrito:"Punta Hermosa", zona:"lima", tipo:"vivo", fuente:"Mis Olas",
+   pagina:"https://misolas.com/cameras/110241", foto:"https://cams.misolas.com/media/camaras/snapshots/110241_snapshot.jpg", playa:"Caballeros"},
+  {id:"ph-senoritas", nombre:"Señoritas", distrito:"Punta Hermosa", zona:"lima", tipo:"vivo", fuente:"Mis Olas",
+   pagina:"https://misolas.com/cameras/110242", foto:"https://cams.misolas.com/media/camaras/snapshots/110242_snapshot.jpg", playa:"Señoritas"},
+  {id:"ph-laisla", nombre:"La Isla", distrito:"Punta Hermosa", zona:"lima", tipo:"vivo", fuente:"Mis Olas",
+   pagina:"https://misolas.com/cameras/110240", foto:"https://cams.misolas.com/media/camaras/snapshots/110240_snapshot.jpg", playa:"La Isla"},
+  {id:"ph-senoritas-sk", nombre:"Playa Señoritas", distrito:"Punta Hermosa", zona:"lima", tipo:"captura", fuente:"SkylineWebcams",
+   pagina:"https://www.skylinewebcams.com/es/webcam/peru/lima/lima/playa-senoritas-punta-hermosa.html", foto:"https://cdn.skylinewebcams.com/live3942.jpg", playa:"Señoritas"},
+
+  {id:"sb-sanbartolo1", nombre:"San Bartolo I", distrito:"San Bartolo", zona:"lima", tipo:"vivo", fuente:"Mis Olas",
+   pagina:"https://misolas.com/cameras/110565", foto:"https://cams.misolas.com/media/camaras/snapshots/110565_snapshot.jpg", playa:"San Bartolo"},
+  {id:"sb-penascal", nombre:"Peñascal", distrito:"San Bartolo", zona:"lima", tipo:"vivo", fuente:"Mis Olas",
+   pagina:"https://misolas.com/cameras/108814", foto:"https://cams.misolas.com/media/camaras/snapshots/108814_snapshot.jpg", playa:"Peñascal"},
+  {id:"sb-huayco", nombre:"El Huayco", distrito:"San Bartolo", zona:"lima", tipo:"vivo", fuente:"Mis Olas",
+   pagina:"https://misolas.com/cameras/110243", foto:"https://cams.misolas.com/media/camaras/snapshots/110243_snapshot.jpg", playa:"El Huayco (Santa María)"},
+  {id:"sb-sanbartolo-sk", nombre:"San Bartolo", distrito:"San Bartolo", zona:"lima", tipo:"captura", fuente:"SkylineWebcams",
+   pagina:"https://www.skylinewebcams.com/es/webcam/peru/lima/lima/san-bartolo.html", foto:"https://cdn.skylinewebcams.com/live2990.jpg", playa:"San Bartolo"},
+
+  {id:"canete-pv", nombre:"Puerto Viejo", distrito:"San Antonio (Cañete)", zona:"lima", tipo:"vivo", fuente:"Mis Olas",
+   pagina:"https://misolas.com/cameras/110567", foto:"https://cams.misolas.com/media/camaras/snapshots/110567_snapshot.jpg", playa:"Puerto Viejo"},
+  {id:"canete-pv2", nombre:"Puerto Viejo II", distrito:"San Antonio (Cañete)", zona:"lima", tipo:"vivo", fuente:"Mis Olas",
+   pagina:"https://misolas.com/cameras/107685", foto:"https://cams.misolas.com/media/camaras/snapshots/107685_snapshot.jpg", playa:"Puerto Viejo"},
+  {id:"canete-blanquillo", nombre:"Cabo Blanquillo", distrito:"San Antonio (Cañete)", zona:"lima", tipo:"vivo", fuente:"Mis Olas",
+   pagina:"https://misolas.com/cameras/110459", foto:"https://cams.misolas.com/media/camaras/snapshots/110459_snapshot.jpg", playa:"Cabo Blanquillo"},
+  {id:"canete-cerroazul", nombre:"Cerro Azul", distrito:"Cerro Azul (Cañete)", zona:"lima", tipo:"vivo", fuente:"Mis Olas",
+   pagina:"https://misolas.com/cameras/109740", foto:"https://cams.misolas.com/media/camaras/snapshots/109740_snapshot.jpg", playa:"Cerro Azul"},
+
+  /* ---------- RESTO DEL PERÚ ---------- */
+  {id:"ica-paracas", nombre:"Paracas", distrito:"Paracas (Ica)", zona:"peru", tipo:"captura", fuente:"SkylineWebcams",
+   pagina:"https://www.skylinewebcams.com/es/webcam/peru/ica/paracas/kitesurf.html", foto:"https://cdn.skylinewebcams.com/live5876.jpg", playa:"Bahía de Paracas"},
+
+  {id:"lib-huanchaco", nombre:"Huanchaco", distrito:"Trujillo (La Libertad)", zona:"peru", tipo:"vivo", fuente:"Mis Olas",
+   pagina:"https://misolas.com/cameras/107133", foto:"https://cams.misolas.com/media/camaras/snapshots/107133_snapshot.jpg", playa:"Huanchaco"},
+  {id:"lib-huanchaco-sk", nombre:"Playa de Huanchaco", distrito:"Trujillo (La Libertad)", zona:"peru", tipo:"captura", fuente:"SkylineWebcams",
+   pagina:"https://www.skylinewebcams.com/es/webcam/peru/department-of-la-libertad/trujillo/playa-huanchaco.html", foto:"https://cdn.skylinewebcams.com/live5008.jpg", playa:"Huanchaco"},
+  {id:"lib-huanchaco-bal", nombre:"Balneario de Huanchaco", distrito:"Trujillo (La Libertad)", zona:"peru", tipo:"captura", fuente:"SkylineWebcams",
+   pagina:"https://www.skylinewebcams.com/es/webcam/peru/department-of-la-libertad/trujillo/balneario-de-huanchaco.html", foto:"https://cdn.skylinewebcams.com/live5054.jpg", playa:"Huanchaco"},
+  {id:"lib-chicama", nombre:"Chicama", distrito:"Ascope (La Libertad)", zona:"peru", tipo:"vivo", fuente:"Mis Olas",
+   pagina:"https://misolas.com/cameras/110564", foto:"https://cams.misolas.com/media/camaras/snapshots/110564_snapshot.jpg", playa:"Chicama"},
+  {id:"lib-chicama-sk", nombre:"Playa de Chicama", distrito:"Ascope (La Libertad)", zona:"peru", tipo:"captura", fuente:"SkylineWebcams",
+   pagina:"https://www.skylinewebcams.com/es/webcam/peru/department-of-la-libertad/ascope-province/playa-de-chicama.html", foto:"https://cdn.skylinewebcams.com/live5281.jpg", playa:"Chicama"},
+  {id:"lib-malabrigo", nombre:"Puerto Malabrigo", distrito:"Ascope (La Libertad)", zona:"peru", tipo:"captura", fuente:"SkylineWebcams",
+   pagina:"https://www.skylinewebcams.com/es/webcam/peru/department-of-la-libertad/ascope-province/ascope-puerto-malabrigo-chicama.html", foto:"https://cdn.skylinewebcams.com/live1201.jpg", playa:"Puerto Malabrigo"},
+
+  {id:"lam-pimentel", nombre:"Pimentel", distrito:"Chiclayo (Lambayeque)", zona:"peru", tipo:"captura", fuente:"SkylineWebcams",
+   pagina:"https://www.skylinewebcams.com/es/webcam/peru/lambayeque/chiclayo/pimentel.html", foto:"https://cdn.skylinewebcams.com/live1295.jpg", playa:"Pimentel"},
+
+  {id:"piu-mancora", nombre:"Máncora", distrito:"Talara (Piura)", zona:"peru", tipo:"vivo", fuente:"Mis Olas",
+   pagina:"https://misolas.com/cameras/108253", foto:"https://cams.misolas.com/media/camaras/snapshots/108253_snapshot.jpg", playa:"Máncora"},
+  {id:"piu-mancora-sk", nombre:"Máncora · Playa Pocitas", distrito:"Talara (Piura)", zona:"peru", tipo:"captura", fuente:"SkylineWebcams",
+   pagina:"https://www.skylinewebcams.com/es/webcam/peru/piura/talara/mancora.html", foto:"https://cdn.skylinewebcams.com/live946.jpg", playa:"Pocitas"},
+  {id:"piu-caboblanco", nombre:"Cabo Blanco", distrito:"Talara (Piura)", zona:"peru", tipo:"vivo", fuente:"Mis Olas",
+   pagina:"https://misolas.com/cameras/845263", foto:"https://cams.misolas.com/media/camaras/snapshots/845263_snapshot.jpg", playa:"Cabo Blanco"},
+  {id:"piu-panic", nombre:"Panic Point", distrito:"Talara (Piura)", zona:"peru", tipo:"vivo", fuente:"Mis Olas",
+   pagina:"https://misolas.com/cameras/110640", foto:"https://cams.misolas.com/media/camaras/snapshots/110640_snapshot.jpg", playa:"Panic Point"}
+];
+
+/* distritos de Lima sin cámara pública, en orden de norte a sur por la Costa Verde */
+var SIN_CAMARA = [
+  {distrito:"Ancón", nota:"No hay cámara pública del balneario."},
+  {distrito:"Callao y La Punta", nota:"No hay cámara pública de la playa; el aeropuerto y el puerto no transmiten."},
+  {distrito:"San Miguel", nota:"No hay cámara pública de la Costa Verde en San Miguel."},
+  {distrito:"Magdalena del Mar", nota:"No hay cámara pública de la playa."},
+  {distrito:"San Isidro", nota:"No hay cámara pública de la playa."}
+];
+
+var estado = { zona:"lima", tipo:"todas", busqueda:"" };
+var $ = function(id){ return document.getElementById(id); };
+
+function normalizar(t){
+  return (t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+}
+
+function ordenLima(d){
+  var orden = ["Chorrillos","Barranco","Miraflores","Punta Hermosa","San Bartolo","San Antonio (Cañete)","Cerro Azul (Cañete)"];
+  var i = orden.indexOf(d);
+  return i < 0 ? 99 : i;
+}
+
+function filtradas(){
+  var q = normalizar(estado.busqueda);
+  return CAMARAS.filter(function(c){
+    if(c.zona !== estado.zona) return false;
+    if(estado.tipo !== "todas" && c.tipo !== estado.tipo) return false;
+    if(!q) return true;
+    return normalizar(c.nombre + " " + c.distrito + " " + c.playa + " " + c.fuente).indexOf(q) >= 0;
+  });
+}
+
+function tarjeta(c){
+  var badge = c.tipo === "vivo"
+    ? '<span class="punto"><i></i>Vista previa</span>'
+    : '<span class="punto cap"><i></i>Captura</span>';
+  return '<button class="cam" data-id="' + c.id + '">' +
+    '<span class="mini">' + badge +
+      '<img loading="lazy" alt="' + c.nombre + '" src="' + c.foto + '">' +
+    '</span>' +
+    '<span class="cam-txt">' +
+      '<strong>' + c.nombre + '</strong>' +
+      '<small>' + c.playa + ' · ' + c.distrito + '</small>' +
+      '<em>' + c.fuente + (c.tipo === "vivo" ? ' · se abre aquí' : ' · se abre aparte') + '</em>' +
+    '</span></button>';
+}
+
+function pintar(){
+  var lista = filtradas();
+  var html = "";
+  if(estado.zona === "lima"){
+    html += '<div class="zona-titulo"><h2>Costa Verde</h2><span>Chorrillos a Ancón</span></div>';
+    var distritos = ["Chorrillos","Barranco","Miraflores"];
+    var q = normalizar(estado.busqueda);
+    distritos.forEach(function(d){
+      var cs = lista.filter(function(c){ return c.distrito === d; });
+      var sin = SIN_CAMARA.filter(function(s){ return normalizar(s.distrito).indexOf(q) >= 0 || !q; });
+      if(cs.length === 0 && q) return;
+      html += '<div class="distrito"><h3>' + d + '</h3><span class="n">' + cs.length + (cs.length === 1 ? ' cámara' : ' cámaras') + '</span></div>';
+      if(cs.length){
+        html += '<div class="rejilla">' + cs.map(tarjeta).join("") + '</div>';
+      } else {
+        html += '<div class="vacio">Sin cámara pública de la playa en <b>' + d + '</b>.</div>';
+      }
+      if(d === "Miraflores"){
+        SIN_CAMARA.forEach(function(s){
+          if(q && normalizar(s.distrito).indexOf(q) < 0) return;
+          html += '<div class="distrito"><h3>' + s.distrito + '</h3><span class="n">0 cámaras</span></div>' +
+                  '<div class="vacio">' + s.nota + '</div>';
+        });
+      }
+    });
+
+    html += '<div class="zona-titulo"><h2>Lima sur</h2><span>Punta Hermosa a Cañete</span></div>';
+    ["Punta Hermosa","San Bartolo","San Antonio (Cañete)","Cerro Azul (Cañete)"].forEach(function(d){
+      var cs = lista.filter(function(c){ return c.distrito === d; });
+      if(!cs.length) return;
+      html += '<div class="distrito"><h3>' + d + '</h3><span class="n">' + cs.length + ' cámaras</span></div>' +
+              '<div class="rejilla">' + cs.map(tarjeta).join("") + '</div>';
+    });
+  } else {
+    html += '<div class="zona-titulo"><h2>Litoral peruano</h2><span>Ica a Piura</span></div>';
+    var porDistrito = {};
+    lista.forEach(function(c){ (porDistrito[c.distrito] = porDistrito[c.distrito] || []).push(c); });
+    Object.keys(porDistrito).forEach(function(d){
+      html += '<div class="distrito"><h3>' + d + '</h3><span class="n">' + porDistrito[d].length + ' cámaras</span></div>' +
+              '<div class="rejilla">' + porDistrito[d].map(tarjeta).join("") + '</div>';
+    });
+  }
+  if(!lista.length){
+    html = '<p class="sinres">No hay cámaras que coincidan. Prueba con otra playa o cambia el filtro.</p>';
+  }
+  $("contenido").innerHTML = html;
+  var botones = $("contenido").querySelectorAll(".cam");
+  for(var i=0;i<botones.length;i++){
+    botones[i].addEventListener("click", function(){ abrir(this.getAttribute("data-id")); });
+  }
+}
+
+function abrir(id){
+  var c = CAMARAS.filter(function(x){ return x.id === id; })[0];
+  if(!c) return;
+  $("fNombre").textContent = c.nombre;
+  $("fMeta").textContent = c.playa + " · " + c.distrito + " · " + c.fuente;
+  var marco = $("fMarco");
+  if(c.tipo === "vivo"){
+    marco.innerHTML = '<iframe src="' + c.pagina + '" title="' + c.nombre + '" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>';
+    $("fNota").textContent = "Vista previa de unos 40 segundos dentro de la app de Mis Olas. Después pide entrar a su Panel Web para seguir viendo.";
+    $("fBotones").innerHTML = '<a class="btn" href="' + c.pagina + '" target="_blank" rel="noopener">Abrir en Mis Olas</a>' +
+      '<button class="btn sec" onclick="cerrarFicha()">Volver</button>';
+  } else {
+    marco.innerHTML = '<img alt="' + c.nombre + '" src="' + c.foto + '?t=' + Date.now() + '">';
+    $("fNota").textContent = "Captura de la cámara, se actualiza cada minuto. SkylineWebcams no permite ver su transmisión dentro de otra página.";
+    $("fBotones").innerHTML = '<a class="btn" href="' + c.pagina + '" target="_blank" rel="noopener">Ver en vivo en SkylineWebcams</a>' +
+      '<button class="btn sec" onclick="cerrarFicha()">Volver</button>';
+  }
+  $("ficha").classList.add("abierta");
+  $("ficha").setAttribute("aria-hidden","false");
+}
+function cerrarFicha(){
+  $("ficha").classList.remove("abierta");
+  $("ficha").setAttribute("aria-hidden","true");
+  $("fMarco").innerHTML = "";
+}
+window.cerrarFicha = cerrarFicha;
+$("cerrar").addEventListener("click", cerrarFicha);
+$("ficha").addEventListener("click", function(e){ if(e.target === this) cerrarFicha(); });
+
+/* pestañas y filtros */
+var tabs = document.querySelectorAll(".tab");
+for(var t=0;t<tabs.length;t++){
+  tabs[t].addEventListener("click", function(){
+    for(var k=0;k<tabs.length;k++) tabs[k].classList.remove("activo");
+    this.classList.add("activo");
+    estado.zona = this.getAttribute("data-zona");
+    pintar();
+  });
+}
+var chips = document.querySelectorAll(".chip");
+for(var ch=0;ch<chips.length;ch++){
+  chips[ch].addEventListener("click", function(){
+    for(var k=0;k<chips.length;k++) chips[k].classList.remove("activo");
+    this.classList.add("activo");
+    estado.tipo = this.getAttribute("data-tipo");
+    pintar();
+  });
+}
+$("buscar").addEventListener("input", function(){
+  estado.busqueda = this.value;
+  pintar();
+});
+
+/* tema */
+var CLAVE = "camaras-playa:tema";
+function pintarBotonTema(){
+  $("btnTema").textContent = document.documentElement.getAttribute("data-theme") === "oscuro" ? "☀️" : "🌙";
+}
+try{
+  var guardado = localStorage.getItem(CLAVE);
+  if(guardado) document.documentElement.setAttribute("data-theme", guardado);
+  else if(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches)
+    document.documentElement.setAttribute("data-theme","oscuro");
+}catch(e){}
+pintarBotonTema();
+$("btnTema").addEventListener("click", function(){
+  var nuevo = document.documentElement.getAttribute("data-theme") === "oscuro" ? "claro" : "oscuro";
+  document.documentElement.setAttribute("data-theme", nuevo);
+  try{ localStorage.setItem(CLAVE, nuevo); }catch(e){}
+  pintarBotonTema();
+  var meta = document.querySelector('meta[name="theme-color"]');
+  if(meta) meta.setAttribute("content", nuevo === "oscuro" ? "#0b1220" : "#eef2f7");
+});
+
+/* aviso de caídas + refresco de capturas */
+$("avisoCaidas").innerHTML = "<b>Caídas hoy y por eso fuera de la lista:</b> 11 cámaras de Mis Olas (Makaha II, Pampilla, Pampilla II, Punta Roquitas, Pico Alto, Punta Rocas, San Bartolo II, Pacasmayo, Lobitos, Bomberos y una etiquetada Paracas que en realidad apunta a Iquique) y la de La Herradura en SkylineWebcams, que tiene la última imagen de abril. También busqué transmisiones de estas playas en YouTube y no hay ninguna en vivo.";
+setInterval(function(){
+  var imgs = document.querySelectorAll(".mini img");
+  for(var i=0;i<imgs.length;i++){
+    var base = imgs[i].getAttribute("src").split("?")[0];
+    imgs[i].setAttribute("src", base + "?t=" + Date.now());
+  }
+}, 60000);
+
+pintar();
+</script>
+</body>
+</html>
