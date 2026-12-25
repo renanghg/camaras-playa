@@ -129,6 +129,45 @@ html[data-theme="oscuro"] .mini{background:linear-gradient(160deg,#1e293b,#33415
 .pie a{font-weight:650}
 .sinres{font-size:.9rem;color:var(--gris);padding:22px 4px}
 
+/* Estados de las cámaras */
+.grupo+.grupo{margin-top:24px}
+.resultados,.cobertura{font-size:.8rem;color:var(--gris);margin:2px 2px 10px}
+.cobertura{margin-top:18px}
+a.cam{text-decoration:none}
+.mini .punto.vivo{background:#991b1b}
+.mini .punto.vivo i{background:#fff}
+.mini .punto.captura i{background:#38bdf8}
+.mini .punto.previa i{background:#fbbf24}
+.chip{padding-inline:11px;min-height:36px}
+@media(max-width:390px){.chip{padding-inline:8px}}
+.chip.activo{background:var(--acento-fuerte);border-color:var(--acento-fuerte)}
+html[data-theme="oscuro"] .chip.activo{color:#0b1220}
+
+/* Mar y avisos */
+[hidden]{display:none !important}
+.vistas{display:flex;gap:6px;margin-top:7px}
+.vista{border:1px solid var(--borde);background:var(--tarjeta);color:var(--texto);border-radius:10px;padding:7px 13px;min-height:34px;font-weight:700;font-size:.85rem;cursor:pointer}
+.vista.activo{background:var(--acento-suave);color:var(--acento-fuerte);border-color:var(--acento)}
+.alerta-mar{max-width:732px;margin:12px auto 4px;padding:9px 12px;background:var(--aviso);color:var(--aviso-texto);border:1px solid var(--aviso-borde);border-left:5px solid var(--aviso-texto);border-radius:12px;font-size:.81rem}
+@media(max-width:760px){.alerta-mar{margin-inline:14px}}
+.alerta-mar a{color:inherit;font-weight:700;text-underline-offset:2px}
+.alerta-mar strong,.alerta-mar span{display:block}
+.alerta-mar ul{margin:3px 0;padding-left:18px}
+.alerta-mar span{font-size:.73rem}
+.alerta-mar.neutral{background:var(--tarjeta);color:var(--gris);border-color:var(--borde)}
+.panel-mar{max-width:760px;padding:12px 14px;margin:0 auto}
+.panel-mar h2{font-size:1.18rem;margin:10px 0 6px}
+.mar-rejilla{display:grid;gap:9px;margin:10px 0 18px}
+@media(min-width:650px){.mar-rejilla{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.metadato,.mar-dato p:last-child{color:var(--gris);font-size:.78rem}
+.mar-dato{border:1px solid var(--borde);background:var(--tarjeta);border-radius:14px;padding:12px;font-size:.86rem;box-shadow:var(--sombra-suave)}
+.mar-dato h3,.mar-dato p{margin:0 0 5px}
+.mar-dato h3{font-size:.96rem}
+.mar-dato strong{color:var(--acento-fuerte)}
+.mareas{margin:6px 0;font-size:.82rem}
+.mareas div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--borde);padding:3px 0}
+.mareas dd{margin:0;font-weight:700}
+
 /* ficha (panel) */
 #ficha{
   position:fixed;inset:0;z-index:200;display:none;
@@ -170,37 +209,82 @@ html[data-theme="oscuro"] .mini{background:linear-gradient(160deg,#1e293b,#33415
   <div class="fila-titulo">
     <div style="flex:1 1 auto">
       <h1>Cámaras de playa</h1>
-      <p id="sub">Lima y el litoral peruano · revisadas hoy, 25 dic 2026, 1:34 p.m.</p>
+      <p id="sub">Vídeo en directo y vistas del litoral peruano</p>
     </div>
-    <button id="btnTema" aria-label="Cambiar tema">🌙</button>
+    <button id="btnTema" aria-label="Cambiar tema">☾</button>
   </div>
+  <div class="vistas" role="group" aria-label="Sección">
+    <button class="vista activo" id="mostrarCamaras" aria-pressed="true">Cámaras</button>
+    <button class="vista" id="mostrarMar" aria-pressed="false">Mar y avisos</button>
+  </div>
+  <div class="controles" id="controlesCamaras">
   <div class="buscador">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
-    <input id="buscar" type="search" placeholder="Buscar playa o distrito" autocomplete="off">
+    <input id="buscar" type="search" aria-label="Buscar playa o distrito" placeholder="Buscar playa o distrito" autocomplete="off">
   </div>
-  <div class="tabs" role="tablist">
-    <button class="tab activo" data-zona="lima" role="tab">Lima</button>
-    <button class="tab" data-zona="peru" role="tab">Resto del Perú</button>
+  <div class="tabs" role="group" aria-label="Zona">
+    <button class="tab activo" role="button" aria-pressed="true" data-zona="lima">Lima</button>
+    <button class="tab" role="button" aria-pressed="false" data-zona="peru">Resto del Perú</button>
   </div>
-  <div class="chips" id="chips">
-    <button class="chip activo" data-tipo="todas">Todas</button>
-    <button class="chip" data-tipo="vivo">Vista previa</button>
-    <button class="chip" data-tipo="captura">Capturas</button>
+  <div class="chips" id="chips" role="group" aria-label="Tipo de cámara">
+    <button class="chip activo" data-tipo="vivo" aria-pressed="true">En vivo</button>
+    <button class="chip" data-tipo="todas" aria-pressed="false">Todas</button>
+    <button class="chip" data-tipo="captura" aria-pressed="false">Capturas</button>
+    <button class="chip" data-tipo="previa" aria-pressed="false">Vistas previas</button>
+  </div>
   </div>
 </header>
 
+<aside id="alertaMar" class="alerta-mar" aria-label="Avisos marítimos"></aside>
 <main id="contenido"></main>
+<section id="panelMar" class="panel-mar" hidden aria-label="Mar y avisos">
+  <h2>Mar de Lima y Callao</h2>
+  <p class="metadato">Actualizado el 25 dic 2026 a la 1:50 p. m. (hora de Perú). Resumen manual, no es un servicio de alertas en tiempo real.</p>
+  <p id="fechaReporte" class="aviso" hidden>Este reporte corresponde al 25 de diciembre. Consulta los boletines de la DHN para conocer las condiciones actuales.</p>
+  <div class="mar-rejilla">
+    <article class="mar-dato">
+      <h3>Oleaje del noroeste</h3>
+      <p><strong>1,3 a 1,6 m</strong> en el litoral central (8° a 15° S), del <b>noroeste</b>. Dato regional, no altura de rompiente.</p>
+      <p><a href="https://www.dhn.mil.pe/portal/metarea/costera" target="_blank" rel="noopener">DHN · pronóstico costero</a> · 25 dic, 7:00 a. m. a 7:00 p. m.</p>
+    </article>
+    <article class="mar-dato">
+      <h3>Período de ola</h3>
+      <p>La DHN no publica el período en ese boletín. Para Redondo, el modelo de surf da <strong>9,8 s</strong>. No es una medición ni se aplica a toda la costa.</p>
+      <p><a href="https://wavesearch.pro/spots/redondo" target="_blank" rel="noopener">WaveSearch · Redondo</a> · 25 dic, 6:01 a. m.</p>
+    </article>
+    <article class="mar-dato">
+      <h3>Viento en Lima y Callao</h3>
+      <p>Sur-suroeste <strong>6 a 16 nudos</strong>, girando al sur, <strong>10 a 16 nudos</strong> por la tarde.</p>
+      <p><a href="https://www.dhn.mil.pe/portal/metarea/costera" target="_blank" rel="noopener">DHN · tramo 8° a 13° S</a> · 25 dic, 7:00 a. m. a 7:00 p. m.</p>
+    </article>
+    <article class="mar-dato">
+      <h3>Temperatura del agua · Callao</h3>
+      <p><strong>25,5 °C</strong>, promedio del <b>24 dic</b>. No hay lectura publicada del 25 en la tabla consultada.</p>
+      <p><a href="https://www.naylamp.dhn.mil.pe/tsm_tabla.php" target="_blank" rel="noopener">DHN · temperatura superficial</a> · promedio diario, sin hora puntual.</p>
+    </article>
+    <article class="mar-dato">
+      <h3>Mareas del Callao · 25 dic</h3>
+      <dl class="mareas"><div><dt>1:01 a. m. · Bajamar</dt><dd>0,28 m</dd></div><div><dt>5:49 a. m. · Pleamar</dt><dd>0,62 m</dd></div><div><dt>11:58 a. m. · Bajamar</dt><dd>−0,07 m</dd></div><div><dt>7:13 p. m. · Pleamar</dt><dd>1,15 m</dd></div></dl>
+      <p>Predicción de <a href="https://maritima.meteoconsult.es/tiempo-marino/horarios-de-mareas/callao-677/diciembre-2026" target="_blank" rel="noopener">Meteo Consult</a>. No fue posible leer los valores en la <a href="https://www.dhn.mil.pe/app/mareas/index.php?f=" target="_blank" rel="noopener">tabla oficial de la DHN</a>.</p>
+    </article>
+  </div>
+  <h2>Avisos marítimos de la DHN</h2>
+  <div class="mar-rejilla">
+    <article class="mar-dato aviso-detalle"><h3>Oleaje anómalo N.º 56-26</h3><p>Del 22 al 26 dic. El litoral centro baja a oleaje ligero desde la tarde del 25. El nivel elevado del mar puede aumentar el impacto en sectores abiertos o semiabiertos, sobre todo en pleamar.</p><a href="https://www.dhn.mil.pe/portal/avisos-especiales/5382" target="_blank" rel="noopener">Leer aviso oficial de oleaje ↗</a></article>
+    <article class="mar-dato aviso-detalle"><h3>Viento N.º 27-26</h3><p>Del 23 hasta la tarde del 25 dic, sin hora exacta de fin publicada. Entre Zorritos y Cerro Azul, viento del sureste y sur de hasta 17 nudos cerca de la costa y 20 nudos en mar abierto.</p><a href="https://www.dhn.mil.pe/portal/avisos-especiales/5370" target="_blank" rel="noopener">Leer aviso oficial de viento ↗</a></article>
+  </div>
+  <p class="metadato">Antes de entrar al mar, consulta <a href="https://www.dhn.mil.pe/portal/avisos-especiales" target="_blank" rel="noopener">los avisos vigentes de la DHN</a> y sigue las indicaciones locales. Una cámara no confirma que sea seguro entrar.</p>
+</section>
 
 <div class="pie">
-  <div class="aviso" id="avisoCaidas"></div>
   <h4>Cómo se ven</h4>
-  <p>Las cámaras de <b>Mis Olas</b> se abren aquí dentro con una vista previa de unos 40 segundos; después Mis Olas pide entrar a su Panel Web para seguir viendo. Las de <b>SkylineWebcams</b> no se pueden meter en otra página, así que se muestran como captura que se actualiza cada minuto y el botón abre la transmisión en su sitio.</p>
+  <p><b>En vivo:</b> video continuo comprobado en la fecha y hora de cada ficha. La foto de la tarjeta es una miniatura; el video se abre en el sitio de la cámara. <b>Captura:</b> imagen, sin video continuo confirmado. <b>Vista previa:</b> Mis Olas muestra un tramo corto y luego pide entrar a su Panel Web para seguir viendo.</p>
   <h4>Fuentes</h4>
   <p>Mis Olas · <a href="https://misolas.com/cameras" target="_blank" rel="noopener">misolas.com/cameras</a><br>
   SkylineWebcams · <a href="https://www.skylinewebcams.com/es/webcam/peru.html" target="_blank" rel="noopener">skylinewebcams.com/peru</a></p>
   <h4>Mar y oleaje</h4>
   <p><a href="https://www.dhn.mil.pe/portal/metarea/costera" target="_blank" rel="noopener">Reporte meteo-marino de la DHN</a> · <a href="https://www.dhn.mil.pe/portal/avisos-especiales" target="_blank" rel="noopener">Avisos especiales</a></p>
-  <p style="margin-top:14px">Cada cámara de esta lista respondió hoy. Las que estaban caídas al revisar quedaron fuera.</p>
+  <p style="margin-top:14px">La hora de verificación no garantiza que la cámara siga disponible. Todas las horas son de Perú.</p>
 </div>
 
 <section id="ficha" aria-hidden="true">
@@ -219,71 +303,66 @@ html[data-theme="oscuro"] .mini{background:linear-gradient(160deg,#1e293b,#33415
 </section>
 
 <script>
-/* ------------------------------------------------------------------
-   Cámaras verificadas el viernes 25 de diciembre de 2026, 1:34 p.m.
-   tipo "vivo"    = Mis Olas, se puede incrustar (vista previa ~40 s)
-   tipo "captura" = SkylineWebcams, captura que se refresca cada minuto
------------------------------------------------------------------- */
+// Una ficha tiene un solo tipo. Las miniaturas no cuentan como capturas separadas.
 var CAMARAS = [
   /* ---------- LIMA · Costa Verde ---------- */
-  {id:"chorrillos-herradura", nombre:"La Herradura", distrito:"Chorrillos", zona:"lima", tipo:"vivo", fuente:"Mis Olas",
+  {id:"chorrillos-herradura", nombre:"La Herradura", distrito:"Chorrillos", zona:"lima", tipo:"previa", fuente:"Mis Olas",
    pagina:"https://misolas.com/cameras/110484", foto:"https://cams.misolas.com/media/camaras/snapshots/110484_snapshot.jpg", playa:"La Herradura"},
-  {id:"chorrillos-herradura2", nombre:"La Herradura II", distrito:"Chorrillos", zona:"lima", tipo:"vivo", fuente:"Mis Olas",
+  {id:"chorrillos-herradura2", nombre:"La Herradura II", distrito:"Chorrillos", zona:"lima", tipo:"previa", fuente:"Mis Olas",
    pagina:"https://misolas.com/cameras/110485", foto:"https://cams.misolas.com/media/camaras/snapshots/110485_snapshot.jpg", playa:"La Herradura"},
 
-  {id:"barranco-barranquito", nombre:"Barranquito", distrito:"Barranco", zona:"lima", tipo:"vivo", fuente:"Mis Olas",
+  {id:"barranco-barranquito", nombre:"Barranquito", distrito:"Barranco", zona:"lima", tipo:"previa", fuente:"Mis Olas",
    pagina:"https://misolas.com/cameras/107034", foto:"https://cams.misolas.com/media/camaras/snapshots/107034_snapshot.jpg", playa:"Barranquito"},
-  {id:"barranco-yuyos", nombre:"Los Yuyos", distrito:"Barranco", zona:"lima", tipo:"vivo", fuente:"Mis Olas",
+  {id:"barranco-yuyos", nombre:"Los Yuyos", distrito:"Barranco", zona:"lima", tipo:"previa", fuente:"Mis Olas",
    pagina:"https://misolas.com/cameras/861498", foto:"https://cams.misolas.com/media/camaras/snapshots/861498_snapshot.jpg", playa:"Los Yuyos"},
 
-  {id:"miraflores-redondo", nombre:"Redondo", distrito:"Miraflores", zona:"lima", tipo:"vivo", fuente:"Mis Olas",
+  {id:"miraflores-redondo", nombre:"Redondo", distrito:"Miraflores", zona:"lima", tipo:"previa", fuente:"Mis Olas",
    pagina:"https://misolas.com/cameras/108190", foto:"https://cams.misolas.com/media/camaras/snapshots/108190_snapshot.jpg", playa:"Redondo"},
-  {id:"miraflores-makaha", nombre:"Makaha", distrito:"Miraflores", zona:"lima", tipo:"vivo", fuente:"Mis Olas",
+  {id:"miraflores-makaha", nombre:"Makaha", distrito:"Miraflores", zona:"lima", tipo:"previa", fuente:"Mis Olas",
    pagina:"https://misolas.com/cameras/107257", foto:"https://cams.misolas.com/media/camaras/snapshots/107257_snapshot.jpg", playa:"Makaha"},
-  {id:"miraflores-roquitas", nombre:"Punta Roquitas II", distrito:"Miraflores", zona:"lima", tipo:"vivo", fuente:"Mis Olas",
+  {id:"miraflores-roquitas", nombre:"Punta Roquitas II", distrito:"Miraflores", zona:"lima", tipo:"previa", fuente:"Mis Olas",
    pagina:"https://misolas.com/cameras/109803", foto:"https://cams.misolas.com/media/camaras/snapshots/109803_snapshot.jpg", playa:"Punta Roquitas"},
-  {id:"miraflores-panoramica", nombre:"Panorámica de Miraflores", distrito:"Miraflores", zona:"lima", tipo:"captura", fuente:"SkylineWebcams",
-   pagina:"https://www.skylinewebcams.com/es/webcam/peru/lima/lima/panoramica-de-miraflores.html", foto:"https://cdn.skylinewebcams.com/live5485.jpg", playa:"Costa Verde"},
+
 
   /* ---------- LIMA · sur ---------- */
-  {id:"ph-caballeros", nombre:"Caballeros", distrito:"Punta Hermosa", zona:"lima", tipo:"vivo", fuente:"Mis Olas",
+  {id:"ph-caballeros", nombre:"Caballeros", distrito:"Punta Hermosa", zona:"lima", tipo:"previa", fuente:"Mis Olas",
    pagina:"https://misolas.com/cameras/110241", foto:"https://cams.misolas.com/media/camaras/snapshots/110241_snapshot.jpg", playa:"Caballeros"},
-  {id:"ph-senoritas", nombre:"Señoritas", distrito:"Punta Hermosa", zona:"lima", tipo:"vivo", fuente:"Mis Olas",
+  {id:"ph-senoritas", nombre:"Señoritas", distrito:"Punta Hermosa", zona:"lima", tipo:"previa", fuente:"Mis Olas",
    pagina:"https://misolas.com/cameras/110242", foto:"https://cams.misolas.com/media/camaras/snapshots/110242_snapshot.jpg", playa:"Señoritas"},
-  {id:"ph-laisla", nombre:"La Isla", distrito:"Punta Hermosa", zona:"lima", tipo:"vivo", fuente:"Mis Olas",
+  {id:"ph-laisla", nombre:"La Isla", distrito:"Punta Hermosa", zona:"lima", tipo:"previa", fuente:"Mis Olas",
    pagina:"https://misolas.com/cameras/110240", foto:"https://cams.misolas.com/media/camaras/snapshots/110240_snapshot.jpg", playa:"La Isla"},
   {id:"ph-senoritas-sk", nombre:"Playa Señoritas", distrito:"Punta Hermosa", zona:"lima", tipo:"captura", fuente:"SkylineWebcams",
    pagina:"https://www.skylinewebcams.com/es/webcam/peru/lima/lima/playa-senoritas-punta-hermosa.html", foto:"https://cdn.skylinewebcams.com/live3942.jpg", playa:"Señoritas"},
 
-  {id:"sb-sanbartolo1", nombre:"San Bartolo I", distrito:"San Bartolo", zona:"lima", tipo:"vivo", fuente:"Mis Olas",
+  {id:"sb-sanbartolo1", nombre:"San Bartolo I", distrito:"San Bartolo", zona:"lima", tipo:"previa", fuente:"Mis Olas",
    pagina:"https://misolas.com/cameras/110565", foto:"https://cams.misolas.com/media/camaras/snapshots/110565_snapshot.jpg", playa:"San Bartolo"},
-  {id:"sb-penascal", nombre:"Peñascal", distrito:"San Bartolo", zona:"lima", tipo:"vivo", fuente:"Mis Olas",
+  {id:"sb-penascal", nombre:"Peñascal", distrito:"San Bartolo", zona:"lima", tipo:"previa", fuente:"Mis Olas",
    pagina:"https://misolas.com/cameras/108814", foto:"https://cams.misolas.com/media/camaras/snapshots/108814_snapshot.jpg", playa:"Peñascal"},
-  {id:"sb-huayco", nombre:"El Huayco", distrito:"San Bartolo", zona:"lima", tipo:"vivo", fuente:"Mis Olas",
+  {id:"sb-huayco", nombre:"El Huayco", distrito:"San Bartolo", zona:"lima", tipo:"previa", fuente:"Mis Olas",
    pagina:"https://misolas.com/cameras/110243", foto:"https://cams.misolas.com/media/camaras/snapshots/110243_snapshot.jpg", playa:"El Huayco (Santa María)"},
   {id:"sb-sanbartolo-sk", nombre:"San Bartolo", distrito:"San Bartolo", zona:"lima", tipo:"captura", fuente:"SkylineWebcams",
    pagina:"https://www.skylinewebcams.com/es/webcam/peru/lima/lima/san-bartolo.html", foto:"https://cdn.skylinewebcams.com/live2990.jpg", playa:"San Bartolo"},
 
-  {id:"canete-pv", nombre:"Puerto Viejo", distrito:"San Antonio (Cañete)", zona:"lima", tipo:"vivo", fuente:"Mis Olas",
+  {id:"canete-pv", nombre:"Puerto Viejo", distrito:"San Antonio (Cañete)", zona:"lima", tipo:"previa", fuente:"Mis Olas",
    pagina:"https://misolas.com/cameras/110567", foto:"https://cams.misolas.com/media/camaras/snapshots/110567_snapshot.jpg", playa:"Puerto Viejo"},
-  {id:"canete-pv2", nombre:"Puerto Viejo II", distrito:"San Antonio (Cañete)", zona:"lima", tipo:"vivo", fuente:"Mis Olas",
+  {id:"canete-pv2", nombre:"Puerto Viejo II", distrito:"San Antonio (Cañete)", zona:"lima", tipo:"previa", fuente:"Mis Olas",
    pagina:"https://misolas.com/cameras/107685", foto:"https://cams.misolas.com/media/camaras/snapshots/107685_snapshot.jpg", playa:"Puerto Viejo"},
-  {id:"canete-blanquillo", nombre:"Cabo Blanquillo", distrito:"San Antonio (Cañete)", zona:"lima", tipo:"vivo", fuente:"Mis Olas",
+  {id:"canete-blanquillo", nombre:"Cabo Blanquillo", distrito:"San Antonio (Cañete)", zona:"lima", tipo:"previa", fuente:"Mis Olas",
    pagina:"https://misolas.com/cameras/110459", foto:"https://cams.misolas.com/media/camaras/snapshots/110459_snapshot.jpg", playa:"Cabo Blanquillo"},
-  {id:"canete-cerroazul", nombre:"Cerro Azul", distrito:"Cerro Azul (Cañete)", zona:"lima", tipo:"vivo", fuente:"Mis Olas",
+  {id:"canete-cerroazul", nombre:"Cerro Azul", distrito:"Cerro Azul (Cañete)", zona:"lima", tipo:"previa", fuente:"Mis Olas",
    pagina:"https://misolas.com/cameras/109740", foto:"https://cams.misolas.com/media/camaras/snapshots/109740_snapshot.jpg", playa:"Cerro Azul"},
 
   /* ---------- RESTO DEL PERÚ ---------- */
   {id:"ica-paracas", nombre:"Paracas", distrito:"Paracas (Ica)", zona:"peru", tipo:"captura", fuente:"SkylineWebcams",
    pagina:"https://www.skylinewebcams.com/es/webcam/peru/ica/paracas/kitesurf.html", foto:"https://cdn.skylinewebcams.com/live5876.jpg", playa:"Bahía de Paracas"},
 
-  {id:"lib-huanchaco", nombre:"Huanchaco", distrito:"Trujillo (La Libertad)", zona:"peru", tipo:"vivo", fuente:"Mis Olas",
+  {id:"lib-huanchaco", nombre:"Huanchaco", distrito:"Trujillo (La Libertad)", zona:"peru", tipo:"previa", fuente:"Mis Olas",
    pagina:"https://misolas.com/cameras/107133", foto:"https://cams.misolas.com/media/camaras/snapshots/107133_snapshot.jpg", playa:"Huanchaco"},
   {id:"lib-huanchaco-sk", nombre:"Playa de Huanchaco", distrito:"Trujillo (La Libertad)", zona:"peru", tipo:"captura", fuente:"SkylineWebcams",
    pagina:"https://www.skylinewebcams.com/es/webcam/peru/department-of-la-libertad/trujillo/playa-huanchaco.html", foto:"https://cdn.skylinewebcams.com/live5008.jpg", playa:"Huanchaco"},
   {id:"lib-huanchaco-bal", nombre:"Balneario de Huanchaco", distrito:"Trujillo (La Libertad)", zona:"peru", tipo:"captura", fuente:"SkylineWebcams",
    pagina:"https://www.skylinewebcams.com/es/webcam/peru/department-of-la-libertad/trujillo/balneario-de-huanchaco.html", foto:"https://cdn.skylinewebcams.com/live5054.jpg", playa:"Huanchaco"},
-  {id:"lib-chicama", nombre:"Chicama", distrito:"Ascope (La Libertad)", zona:"peru", tipo:"vivo", fuente:"Mis Olas",
+  {id:"lib-chicama", nombre:"Chicama", distrito:"Ascope (La Libertad)", zona:"peru", tipo:"previa", fuente:"Mis Olas",
    pagina:"https://misolas.com/cameras/110564", foto:"https://cams.misolas.com/media/camaras/snapshots/110564_snapshot.jpg", playa:"Chicama"},
   {id:"lib-chicama-sk", nombre:"Playa de Chicama", distrito:"Ascope (La Libertad)", zona:"peru", tipo:"captura", fuente:"SkylineWebcams",
    pagina:"https://www.skylinewebcams.com/es/webcam/peru/department-of-la-libertad/ascope-province/playa-de-chicama.html", foto:"https://cdn.skylinewebcams.com/live5281.jpg", playa:"Chicama"},
@@ -293,113 +372,70 @@ var CAMARAS = [
   {id:"lam-pimentel", nombre:"Pimentel", distrito:"Chiclayo (Lambayeque)", zona:"peru", tipo:"captura", fuente:"SkylineWebcams",
    pagina:"https://www.skylinewebcams.com/es/webcam/peru/lambayeque/chiclayo/pimentel.html", foto:"https://cdn.skylinewebcams.com/live1295.jpg", playa:"Pimentel"},
 
-  {id:"piu-mancora", nombre:"Máncora", distrito:"Talara (Piura)", zona:"peru", tipo:"vivo", fuente:"Mis Olas",
+  {id:"piu-mancora", nombre:"Máncora", distrito:"Talara (Piura)", zona:"peru", tipo:"previa", fuente:"Mis Olas",
    pagina:"https://misolas.com/cameras/108253", foto:"https://cams.misolas.com/media/camaras/snapshots/108253_snapshot.jpg", playa:"Máncora"},
   {id:"piu-mancora-sk", nombre:"Máncora · Playa Pocitas", distrito:"Talara (Piura)", zona:"peru", tipo:"captura", fuente:"SkylineWebcams",
    pagina:"https://www.skylinewebcams.com/es/webcam/peru/piura/talara/mancora.html", foto:"https://cdn.skylinewebcams.com/live946.jpg", playa:"Pocitas"},
-  {id:"piu-caboblanco", nombre:"Cabo Blanco", distrito:"Talara (Piura)", zona:"peru", tipo:"vivo", fuente:"Mis Olas",
+  {id:"piu-caboblanco", nombre:"Cabo Blanco", distrito:"Talara (Piura)", zona:"peru", tipo:"previa", fuente:"Mis Olas",
    pagina:"https://misolas.com/cameras/845263", foto:"https://cams.misolas.com/media/camaras/snapshots/845263_snapshot.jpg", playa:"Cabo Blanco"},
-  {id:"piu-panic", nombre:"Panic Point", distrito:"Talara (Piura)", zona:"peru", tipo:"vivo", fuente:"Mis Olas",
+  {id:"piu-panic", nombre:"Panic Point", distrito:"Talara (Piura)", zona:"peru", tipo:"previa", fuente:"Mis Olas",
    pagina:"https://misolas.com/cameras/110640", foto:"https://cams.misolas.com/media/camaras/snapshots/110640_snapshot.jpg", playa:"Panic Point"}
 ];
 
-/* distritos de Lima sin cámara pública, en orden de norte a sur por la Costa Verde */
-var SIN_CAMARA = [
-  {distrito:"Ancón", nota:"No hay cámara pública del balneario."},
-  {distrito:"Callao y La Punta", nota:"No hay cámara pública de la playa; el aeropuerto y el puerto no transmiten."},
-  {distrito:"San Miguel", nota:"No hay cámara pública de la Costa Verde en San Miguel."},
-  {distrito:"Magdalena del Mar", nota:"No hay cámara pública de la playa."},
-  {distrito:"San Isidro", nota:"No hay cámara pública de la playa."}
-];
-
-var estado = { zona:"lima", tipo:"todas", busqueda:"" };
+// Se asciende a «en vivo» solo tras comprobar movimiento y continuidad en el reproductor público.
+var EN_DIRECTO = {"ph-senoritas-sk": "25 dic 2026, 1:49 p. m.", "sb-sanbartolo-sk": "25 dic 2026, 1:49 p. m.", "ica-paracas": "25 dic 2026, 1:49 p. m.", "lib-huanchaco-bal": "25 dic 2026, 1:49 p. m.", "lib-chicama-sk": "25 dic 2026, 1:49 p. m.", "lib-malabrigo": "25 dic 2026, 1:49 p. m.", "lam-pimentel": "25 dic 2026, 1:49 p. m."};
+CAMARAS.forEach(function(c){
+  if(EN_DIRECTO[c.id]){
+    c.tipo = "vivo";
+    c.verificada = EN_DIRECTO[c.id];
+  }
+});
+var estado = { zona:"lima", tipo:"vivo", busqueda:"" };
 var $ = function(id){ return document.getElementById(id); };
-
+var tipos = [
+  {id:"vivo", titulo:"En vivo", nota:"Video continuo verificado", badge:"EN VIVO"},
+  {id:"captura", titulo:"Capturas periódicas", nota:"Sin video continuo verificado", badge:"Captura"},
+  {id:"previa", titulo:"Vistas previas", nota:"Acceso limitado", badge:"Vista previa"}
+];
 function normalizar(t){
   return (t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
 }
-
-function ordenLima(d){
-  var orden = ["Chorrillos","Barranco","Miraflores","Punta Hermosa","San Bartolo","San Antonio (Cañete)","Cerro Azul (Cañete)"];
-  var i = orden.indexOf(d);
-  return i < 0 ? 99 : i;
-}
-
 function filtradas(){
-  var q = normalizar(estado.busqueda);
+  var q = normalizar(estado.busqueda).trim();
   return CAMARAS.filter(function(c){
-    if(c.zona !== estado.zona) return false;
-    if(estado.tipo !== "todas" && c.tipo !== estado.tipo) return false;
-    if(!q) return true;
-    return normalizar(c.nombre + " " + c.distrito + " " + c.playa + " " + c.fuente).indexOf(q) >= 0;
+    if(c.zona !== estado.zona || (estado.tipo !== "todas" && c.tipo !== estado.tipo)) return false;
+    return !q || normalizar(c.nombre + " " + c.distrito + " " + c.playa + " " + c.fuente).indexOf(q) >= 0;
   });
 }
-
-function tarjeta(c){
-  var badge = c.tipo === "vivo"
-    ? '<span class="punto"><i></i>Vista previa</span>'
-    : '<span class="punto cap"><i></i>Captura</span>';
-  return '<button class="cam" data-id="' + c.id + '">' +
-    '<span class="mini">' + badge +
-      '<img loading="lazy" alt="' + c.nombre + '" referrerpolicy="no-referrer" src="' + c.foto + '">' +
-    '</span>' +
-    '<span class="cam-txt">' +
-      '<strong>' + c.nombre + '</strong>' +
-      '<small>' + c.playa + ' · ' + c.distrito + '</small>' +
-      '<em>' + c.fuente + (c.tipo === "vivo" ? ' · se abre aquí' : ' · se abre aparte') + '</em>' +
-    '</span></button>';
+function tarjeta(c, tipo){
+  var vivo = c.tipo === "vivo";
+  var afuera = c.fuente + " · se abre en su sitio";
+  var badge = '<span class="punto ' + c.tipo + '"><i></i>' + tipo.badge + '</span>';
+  var html = '<span class="mini">' + badge + (c.foto ? '<img loading="lazy" alt="" referrerpolicy="no-referrer" src="' + c.foto + '">' : '') + '</span>' +
+    '<span class="cam-txt"><strong>' + c.nombre + '</strong><small>' + c.playa + ' · ' + c.distrito + '</small>' +
+    (vivo ? '<small>Verificada: ' + c.verificada + '</small><em>' + afuera + ' ↗</em>' :
+      '<em>' + c.fuente + (c.tipo === "previa" ? ' · vista limitada' : ' · imagen') + '</em>') + '</span>';
+  return vivo ? '<a class="cam" href="' + c.pagina + '" target="_blank" rel="noopener">' + html + '</a>' :
+    '<button class="cam" data-id="' + c.id + '">' + html + '</button>';
 }
-
 function pintar(){
   var lista = filtradas();
-  var html = "";
-  if(estado.zona === "lima"){
-    html += '<div class="zona-titulo"><h2>Costa Verde</h2><span>Chorrillos a Ancón</span></div>';
-    var distritos = ["Chorrillos","Barranco","Miraflores"];
-    var q = normalizar(estado.busqueda);
-    distritos.forEach(function(d){
-      var cs = lista.filter(function(c){ return c.distrito === d; });
-      var sin = SIN_CAMARA.filter(function(s){ return normalizar(s.distrito).indexOf(q) >= 0 || !q; });
-      if(cs.length === 0 && q) return;
-      html += '<div class="distrito"><h3>' + d + '</h3><span class="n">' + cs.length + (cs.length === 1 ? ' cámara' : ' cámaras') + '</span></div>';
-      if(cs.length){
-        html += '<div class="rejilla">' + cs.map(tarjeta).join("") + '</div>';
-      } else {
-        html += '<div class="vacio">Sin cámara pública de la playa en <b>' + d + '</b>.</div>';
-      }
-      if(d === "Miraflores"){
-        SIN_CAMARA.forEach(function(s){
-          if(q && normalizar(s.distrito).indexOf(q) < 0) return;
-          html += '<div class="distrito"><h3>' + s.distrito + '</h3><span class="n">0 cámaras</span></div>' +
-                  '<div class="vacio">' + s.nota + '</div>';
-        });
-      }
-    });
-
-    html += '<div class="zona-titulo"><h2>Lima sur</h2><span>Punta Hermosa a Cañete</span></div>';
-    ["Punta Hermosa","San Bartolo","San Antonio (Cañete)","Cerro Azul (Cañete)"].forEach(function(d){
-      var cs = lista.filter(function(c){ return c.distrito === d; });
-      if(!cs.length) return;
-      html += '<div class="distrito"><h3>' + d + '</h3><span class="n">' + cs.length + ' cámaras</span></div>' +
-              '<div class="rejilla">' + cs.map(tarjeta).join("") + '</div>';
-    });
-  } else {
-    html += '<div class="zona-titulo"><h2>Litoral peruano</h2><span>Ica a Piura</span></div>';
-    var porDistrito = {};
-    lista.forEach(function(c){ (porDistrito[c.distrito] = porDistrito[c.distrito] || []).push(c); });
-    Object.keys(porDistrito).forEach(function(d){
-      html += '<div class="distrito"><h3>' + d + '</h3><span class="n">' + porDistrito[d].length + ' cámaras</span></div>' +
-              '<div class="rejilla">' + porDistrito[d].map(tarjeta).join("") + '</div>';
-    });
-  }
+  var zona = estado.zona === "lima" ? "Costa Verde y Lima sur" : "Resto del litoral peruano";
+  var html = '<p class="resultados" role="status">' + zona + ' · ' + lista.length + (lista.length === 1 ? ' cámara' : ' cámaras') + '</p>';
+  tipos.forEach(function(tipo){
+    var cs = lista.filter(function(c){return c.tipo === tipo.id;});
+    if(!cs.length) return;
+    html += '<section class="grupo"><div class="zona-titulo"><h2>' + tipo.titulo + '</h2><span>' + tipo.nota + '</span></div>' +
+      '<div class="rejilla">' + cs.map(function(c){return tarjeta(c,tipo);}).join("") + '</div></section>';
+  });
   if(!lista.length){
-    html = '<p class="sinres">No hay cámaras que coincidan. Prueba con otra playa o cambia el filtro.</p>';
+    html += '<p class="sinres">' + (estado.tipo === "vivo" && !estado.busqueda.trim() ? 'No se verificó video continuo en esta zona. Prueba Capturas o Vistas previas.' : 'No hay cámaras que coincidan. Prueba con otra playa o cambia el filtro.') + '</p>';
+  }
+  if(estado.tipo === "todas" && estado.zona === "lima" && !estado.busqueda.trim()){
+    html += '<p class="cobertura">No se verificaron cámaras de playa en San Isidro, Magdalena, San Miguel, Callao, La Punta ni Ancón.</p>';
   }
   $("contenido").innerHTML = html;
-  var botones = $("contenido").querySelectorAll(".cam");
-  for(var i=0;i<botones.length;i++){
-    botones[i].addEventListener("click", function(){ abrir(this.getAttribute("data-id")); });
-  }
+  $("contenido").querySelectorAll("button.cam").forEach(function(b){b.addEventListener("click",function(){abrir(b.dataset.id);});});
 }
 
 function abrir(id){
@@ -408,15 +444,15 @@ function abrir(id){
   $("fNombre").textContent = c.nombre;
   $("fMeta").textContent = c.playa + " · " + c.distrito + " · " + c.fuente;
   var marco = $("fMarco");
-  if(c.tipo === "vivo"){
+  if(c.tipo === "previa"){
     marco.innerHTML = '<iframe src="' + c.pagina + '" title="' + c.nombre + '" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>';
-    $("fNota").textContent = "Vista previa de unos 40 segundos dentro de la app de Mis Olas. Después pide entrar a su Panel Web para seguir viendo.";
+    $("fNota").textContent = "Vista previa limitada a unos segundos. Para seguir viendo, Mis Olas pide entrar a su Panel Web e iniciar sesión. No es video continuo verificado.";
     $("fBotones").innerHTML = '<a class="btn" href="' + c.pagina + '" target="_blank" rel="noopener">Abrir en Mis Olas</a>' +
       '<button class="btn sec" onclick="cerrarFicha()">Volver</button>';
   } else {
     marco.innerHTML = '<img alt="' + c.nombre + '" referrerpolicy="no-referrer" src="' + c.foto + '?t=' + Date.now() + '">';
-    $("fNota").textContent = "Captura de la cámara, se actualiza cada minuto. SkylineWebcams no permite ver su transmisión dentro de otra página.";
-    $("fBotones").innerHTML = '<a class="btn" href="' + c.pagina + '" target="_blank" rel="noopener">Ver en vivo en SkylineWebcams</a>' +
+    $("fNota").textContent = "Captura de la cámara. El video continuo no se pudo verificar.";
+    $("fBotones").innerHTML = '<a class="btn" href="' + c.pagina + '" target="_blank" rel="noopener">Abrir en SkylineWebcams</a>' +
       '<button class="btn sec" onclick="cerrarFicha()">Volver</button>';
   }
   $("ficha").classList.add("abierta");
@@ -435,8 +471,8 @@ $("ficha").addEventListener("click", function(e){ if(e.target === this) cerrarFi
 var tabs = document.querySelectorAll(".tab");
 for(var t=0;t<tabs.length;t++){
   tabs[t].addEventListener("click", function(){
-    for(var k=0;k<tabs.length;k++) tabs[k].classList.remove("activo");
-    this.classList.add("activo");
+    for(var k=0;k<tabs.length;k++) {tabs[k].classList.remove("activo"); tabs[k].setAttribute("aria-pressed","false");}
+    this.classList.add("activo"); this.setAttribute("aria-pressed","true");
     estado.zona = this.getAttribute("data-zona");
     pintar();
   });
@@ -444,8 +480,8 @@ for(var t=0;t<tabs.length;t++){
 var chips = document.querySelectorAll(".chip");
 for(var ch=0;ch<chips.length;ch++){
   chips[ch].addEventListener("click", function(){
-    for(var k=0;k<chips.length;k++) chips[k].classList.remove("activo");
-    this.classList.add("activo");
+    for(var k=0;k<chips.length;k++) {chips[k].classList.remove("activo"); chips[k].setAttribute("aria-pressed","false");}
+    this.classList.add("activo"); this.setAttribute("aria-pressed","true");
     estado.tipo = this.getAttribute("data-tipo");
     pintar();
   });
@@ -458,7 +494,7 @@ $("buscar").addEventListener("input", function(){
 /* tema */
 var CLAVE = "camaras-playa:tema";
 function pintarBotonTema(){
-  $("btnTema").textContent = document.documentElement.getAttribute("data-theme") === "oscuro" ? "☀️" : "🌙";
+  $("btnTema").textContent = document.documentElement.getAttribute("data-theme") === "oscuro" ? "☀" : "☾";
 }
 try{
   var guardado = localStorage.getItem(CLAVE);
@@ -476,17 +512,42 @@ $("btnTema").addEventListener("click", function(){
   if(meta) meta.setAttribute("content", nuevo === "oscuro" ? "#0b1220" : "#eef2f7");
 });
 
-/* aviso de caídas + refresco de capturas */
-$("avisoCaidas").innerHTML = "<b>Caídas hoy y por eso fuera de la lista:</b> 10 cámaras de Mis Olas (Makaha II, Pampilla, Pampilla II, Punta Roquitas, Pico Alto, Punta Rocas, San Bartolo II, Pacasmayo, Lobitos y Bomberos) y la de La Herradura en SkylineWebcams, que tiene la última imagen de abril. Dejé fuera además una cámara que Mis Olas llama «Paracas» y que en realidad apunta a Iquique, Chile. También busqué transmisiones de estas playas en YouTube y no hay ninguna en vivo.";
+/* Actualizar las miniaturas de capturas que ya estén cargadas. */
 setInterval(function(){
-  var imgs = document.querySelectorAll(".mini img");
+  var imgs = document.querySelectorAll(".mini:has(.captura) img, #fMarco img");
   for(var i=0;i<imgs.length;i++){
+    if(!imgs[i].complete || !imgs[i].naturalWidth) continue;
     var base = imgs[i].getAttribute("src").split("?")[0];
     imgs[i].setAttribute("src", base + "?t=" + Date.now());
   }
 }, 60000);
 
+function cambiarVista(mar){
+  $("controlesCamaras").hidden = mar;
+  $("contenido").hidden = mar;
+  $("panelMar").hidden = !mar;
+  $("mostrarCamaras").classList.toggle("activo",!mar);
+  $("mostrarMar").classList.toggle("activo",mar);
+  $("mostrarCamaras").setAttribute("aria-pressed", String(!mar));
+  $("mostrarMar").setAttribute("aria-pressed", String(mar));
+}
+$("mostrarCamaras").addEventListener("click",function(){cambiarVista(false);});
+$("mostrarMar").addEventListener("click",function(){cambiarVista(true);});
+function pintarAvisos(ahora){
+  var tabla = [
+    {desde:"2026-12-22T00:00:00-05:00", hasta:"2026-12-27T00:00:00-05:00", texto:"Oleaje anómalo 56-26 · hasta el 26 dic", url:"https://www.dhn.mil.pe/portal/avisos-especiales/5382"},
+    {desde:"2026-12-23T12:00:00-05:00", hasta:"2026-12-26T00:00:00-05:00", texto:"Viento 27-26 · hasta la tarde del 25 dic", url:"https://www.dhn.mil.pe/portal/avisos-especiales/5370"}
+  ];
+  var aplicables = tabla.filter(function(a){return ahora >= Date.parse(a.desde) && ahora < Date.parse(a.hasta);});
+  var bloq = $("alertaMar");
+  bloq.classList.toggle("neutral",!aplicables.length);
+  bloq.innerHTML = aplicables.length ? '<strong>⚠ Avisos marítimos de la DHN</strong><ul>' + aplicables.map(function(a){return '<li><a href="'+a.url+'" target="_blank" rel="noopener">'+a.texto+' ↗</a></li>';}).join("") + '</ul><span>Revisión del 25 dic 2026 · <a href="https://www.dhn.mil.pe/portal/avisos-especiales" target="_blank" rel="noopener">Ver boletines oficiales</a></span>' : '<a href="https://www.dhn.mil.pe/portal/avisos-especiales" target="_blank" rel="noopener">Consultar avisos marítimos vigentes de la DHN ↗</a><span>Esta página no comprueba avisos nuevos automáticamente.</span>';
+  $("fechaReporte").hidden = ahora >= Date.parse("2026-12-25T00:00:00-05:00") && ahora < Date.parse("2026-12-26T00:00:00-05:00");
+}
+pintarAvisos(Date.now());
+setInterval(function(){pintarAvisos(Date.now());},60000);
 pintar();
 </script>
 </body>
 </html>
+
