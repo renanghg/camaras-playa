@@ -130,6 +130,7 @@ html[data-theme="oscuro"] .mini{background:linear-gradient(160deg,#1e293b,#33415
 /* Estados de las cámaras */
 .grupo+.grupo{margin-top:24px}
 .resultados,.cobertura{font-size:.8rem;color:var(--gris);margin:2px 2px 10px}
+.subtipo{font-size:.72rem;font-weight:750;letter-spacing:.6px;text-transform:uppercase;color:var(--gris);margin:0 2px 7px}
 .cobertura{margin-top:18px}
 a.cam{text-decoration:none}
 .mini .punto.vivo{background:#991b1b}
@@ -286,14 +287,6 @@ html[data-theme="oscuro"] .veredicto.no h2{color:#f87171}
     <button class="vista" id="vistaBtnMareas" aria-pressed="false">Mareas</button>
   </div>
   <div class="controles" id="controlesCamaras" hidden>
-  <div class="buscador">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
-    <input id="buscar" type="search" aria-label="Buscar playa o distrito" placeholder="Buscar playa o distrito" autocomplete="off">
-  </div>
-  <div class="tabs" role="group" aria-label="Zona">
-    <button class="tab activo" role="button" aria-pressed="true" data-zona="lima">Lima</button>
-    <button class="tab" role="button" aria-pressed="false" data-zona="peru">Resto del Perú</button>
-  </div>
   <div class="chips" id="chips" role="group" aria-label="Tipo de cámara">
     <button class="chip activo" data-tipo="vivo" aria-pressed="true">En vivo</button>
     <button class="chip" data-tipo="todas" aria-pressed="false">Todas</button>
@@ -434,7 +427,7 @@ CAMARAS.forEach(function(c){
     c.verificada = EN_DIRECTO[c.id];
   }
 });
-var estado = { zona:"lima", tipo:"vivo", busqueda:"" };
+var estado = { tipo:"vivo" };
 var $ = function(id){ return document.getElementById(id); };
 var tipos = [
   {id:"vivo", titulo:"En vivo", nota:"Video continuo verificado", badge:"EN VIVO"},
@@ -444,12 +437,13 @@ var tipos = [
 function normalizar(t){
   return (t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
 }
+function subzona(c){
+  if(c.zona === "peru") return "Resto del Perú";
+  if(/Punta Hermosa|San Bartolo|San Antonio|Cerro Azul/.test(c.distrito)) return "Lima sur";
+  return "Costa Verde";
+}
 function filtradas(){
-  var q = normalizar(estado.busqueda).trim();
-  return CAMARAS.filter(function(c){
-    if(c.zona !== estado.zona || (estado.tipo !== "todas" && c.tipo !== estado.tipo)) return false;
-    return !q || normalizar(c.nombre + " " + c.distrito + " " + c.playa + " " + c.fuente).indexOf(q) >= 0;
-  });
+  return CAMARAS.filter(function(c){ return estado.tipo === "todas" || c.tipo === estado.tipo; });
 }
 function tarjeta(c, tipo){
   var vivo = c.tipo === "vivo";
@@ -462,22 +456,26 @@ function tarjeta(c, tipo){
 
 function pintar(){
   var lista = filtradas();
-  var zona = estado.zona === "lima" ? "Costa Verde y Lima sur" : "Resto del litoral peruano";
-  var html = '<p class="resultados" role="status">' + zona + ' · ' + lista.length + (lista.length === 1 ? ' cámara' : ' cámaras') + '</p>';
-  tipos.forEach(function(tipo){
-    var cs = lista.filter(function(c){return c.tipo === tipo.id;});
-    if(!cs.length) return;
-    html += '<section class="grupo"><div class="zona-titulo"><h2>' + tipo.titulo + '</h2><span>' + tipo.nota + '</span></div>' +
-      '<div class="rejilla">' + cs.map(function(c){return tarjeta(c,tipo);}).join("") + '</div></section>';
+  var html = '<p class="resultados" role="status">' + lista.length + (lista.length === 1 ? ' cámara' : ' cámaras') + '</p>';
+  ["Costa Verde", "Lima sur", "Resto del Perú"].forEach(function(z){
+    var zs = lista.filter(function(c){ return subzona(c) === z; });
+    if(!zs.length) return;
+    html += '<section class="grupo"><div class="zona-titulo"><h2>' + z + '</h2><span>' + zs.length + '</span></div>';
+    tipos.forEach(function(tipo){
+      var cs = zs.filter(function(c){ return c.tipo === tipo.id; });
+      if(!cs.length) return;
+      html += '<div class="subtipo">' + tipo.titulo + '</div><div class="rejilla">' + cs.map(function(c){ return tarjeta(c, tipo); }).join("") + '</div>';
+    });
+    html += '</section>';
   });
   if(!lista.length){
-    html += '<p class="sinres">' + (estado.tipo === "vivo" && !estado.busqueda.trim() ? 'No se verificó video continuo en esta zona. Prueba Capturas o Vistas previas.' : 'No hay cámaras que coincidan. Prueba con otra playa o cambia el filtro.') + '</p>';
+    html += '<p class="sinres">' + (estado.tipo === "vivo" ? 'No se verificó video continuo en la costa. Prueba Capturas o Vistas previas.' : 'No hay cámaras con ese filtro.') + '</p>';
   }
-  if(estado.tipo === "todas" && estado.zona === "lima" && !estado.busqueda.trim()){
-    html += '<p class="cobertura">No se verificaron cámaras de playa en San Isidro, Magdalena, San Miguel, Callao, La Punta ni Ancón.</p>';
+  if(estado.tipo === "todas"){
+    html += '<p class="cobertura">No hay cámaras de playa verificadas en San Isidro, Magdalena, San Miguel, Callao, La Punta ni Ancón.</p>';
   }
   $("contenido").innerHTML = html;
-  $("contenido").querySelectorAll("button.cam").forEach(function(b){b.addEventListener("click",function(){abrir(b.dataset.id);});});
+  $("contenido").querySelectorAll("button.cam").forEach(function(b){ b.addEventListener("click", function(){ abrir(b.dataset.id); }); });
 }
 
 function abrir(id){
@@ -510,15 +508,6 @@ $("cerrar").addEventListener("click", cerrarFicha);
 $("ficha").addEventListener("click", function(e){ if(e.target === this) cerrarFicha(); });
 
 /* pestañas y filtros */
-var tabs = document.querySelectorAll(".tab");
-for(var t=0;t<tabs.length;t++){
-  tabs[t].addEventListener("click", function(){
-    for(var k=0;k<tabs.length;k++) {tabs[k].classList.remove("activo"); tabs[k].setAttribute("aria-pressed","false");}
-    this.classList.add("activo"); this.setAttribute("aria-pressed","true");
-    estado.zona = this.getAttribute("data-zona");
-    pintar();
-  });
-}
 var chips = document.querySelectorAll(".chip");
 for(var ch=0;ch<chips.length;ch++){
   chips[ch].addEventListener("click", function(){
@@ -528,11 +517,6 @@ for(var ch=0;ch<chips.length;ch++){
     pintar();
   });
 }
-$("buscar").addEventListener("input", function(){
-  estado.busqueda = this.value;
-  pintar();
-});
-
 /* tema */
 var CLAVE = "camaras-playa:tema";
 function pintarBotonTema(){
