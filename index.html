@@ -66,7 +66,7 @@ a{color:var(--acento)}
   padding:9px 6px;border-radius:10px;cursor:pointer;
 }
 .tab.activo{background:var(--tarjeta);color:var(--acento-fuerte);box-shadow:var(--sombra-suave)}
-.chips{display:flex;gap:6px;margin-top:8px;overflow-x:auto;scrollbar-width:none}
+.chips{display:flex;gap:6px;margin-top:8px;overflow-x:auto;scrollbar-width:none;padding-right:2px}
 .chips::-webkit-scrollbar{display:none}
 .chip{
   flex:0 0 auto;border:1px solid var(--borde);background:var(--tarjeta);color:var(--gris);
@@ -279,7 +279,7 @@ html[data-theme="oscuro"] .veredicto.no h2{color:#f87171}
 .fila-titulo h1{font-family:var(--display);font-weight:400;font-size:2.15rem;letter-spacing:-.01em;line-height:1}
 #sub{font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--gris);margin-top:5px}
 .vista{font-size:.78rem;font-weight:600;letter-spacing:.02em;text-transform:none}
-.chip{font-size:.63rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;padding-inline:13px}
+.chip{font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600;padding-inline:11px}
 .resultados{font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;margin:4px 2px 14px}
 .subtipo{font-size:.58rem;letter-spacing:.18em;margin:0 2px 9px}
 .zona-titulo{margin:26px 2px 10px}
@@ -334,7 +334,7 @@ html[data-theme="oscuro"] .veredicto.no h2{color:#f87171}
     <button class="chip activo" data-tipo="vivo" aria-pressed="true">En vivo</button>
     <button class="chip" data-tipo="todas" aria-pressed="false">Todas</button>
     <button class="chip" data-tipo="captura" aria-pressed="false">Capturas</button>
-    <button class="chip" data-tipo="previa" aria-pressed="false">Vistas previas</button>
+    <button class="chip" data-tipo="previa" aria-pressed="false">Previas</button>
   </div>
   </div>
 </header>
