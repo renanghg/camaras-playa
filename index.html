@@ -341,7 +341,7 @@ function tarjeta(c){
     : '<span class="punto cap"><i></i>Captura</span>';
   return '<button class="cam" data-id="' + c.id + '">' +
     '<span class="mini">' + badge +
-      '<img loading="lazy" alt="' + c.nombre + '" src="' + c.foto + '">' +
+      '<img loading="lazy" alt="' + c.nombre + '" referrerpolicy="no-referrer" src="' + c.foto + '">' +
     '</span>' +
     '<span class="cam-txt">' +
       '<strong>' + c.nombre + '</strong>' +
@@ -414,7 +414,7 @@ function abrir(id){
     $("fBotones").innerHTML = '<a class="btn" href="' + c.pagina + '" target="_blank" rel="noopener">Abrir en Mis Olas</a>' +
       '<button class="btn sec" onclick="cerrarFicha()">Volver</button>';
   } else {
-    marco.innerHTML = '<img alt="' + c.nombre + '" src="' + c.foto + '?t=' + Date.now() + '">';
+    marco.innerHTML = '<img alt="' + c.nombre + '" referrerpolicy="no-referrer" src="' + c.foto + '?t=' + Date.now() + '">';
     $("fNota").textContent = "Captura de la cámara, se actualiza cada minuto. SkylineWebcams no permite ver su transmisión dentro de otra página.";
     $("fBotones").innerHTML = '<a class="btn" href="' + c.pagina + '" target="_blank" rel="noopener">Ver en vivo en SkylineWebcams</a>' +
       '<button class="btn sec" onclick="cerrarFicha()">Volver</button>';
