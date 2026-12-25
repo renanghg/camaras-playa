@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#eef2f7">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <title>Mar de Lima · cómo está hoy, cámaras y mareas</title>
 <style>
 :root{
@@ -11,6 +14,8 @@
   --acento:#0e7490; --acento-fuerte:#155e75; --acento-suave:#cffafe;
   --borde:#e2e8f0; --chip:#f1f5f9; --cabecera:rgba(255,255,255,.94);
   --sombra:0 8px 26px rgba(15,23,42,.14); --sombra-suave:0 2px 10px rgba(15,23,42,.08);
+  --display:"Instrument Serif",Georgia,"Times New Roman",serif;
+  --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   --vivo:#dc2626; --captura:#0284c7; --aviso:#fef3c7; --aviso-borde:#fcd34d; --aviso-texto:#78350f;
 }
 html[data-theme="oscuro"]{
@@ -23,8 +28,8 @@ html[data-theme="oscuro"]{
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
 body{
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  font-size:17px;line-height:1.4;color:var(--texto);background:var(--fondo);
+  font-family:var(--sans);
+  font-size:16px;line-height:1.45;color:var(--texto);background:var(--fondo);
   transition:background-color .25s ease,color .25s ease;
   padding-bottom:calc(28px + env(safe-area-inset-bottom));
 }
@@ -269,6 +274,44 @@ html[data-theme="oscuro"] .veredicto.no h2{color:#f87171}
   padding:12px 14px;border-radius:12px;border:0;cursor:pointer;
 }
 .btn.sec{background:var(--chip);color:var(--texto);border:1px solid var(--borde)}
+
+/* ---------- Tipografía editorial ---------- */
+.fila-titulo h1{font-family:var(--display);font-weight:400;font-size:2.15rem;letter-spacing:-.01em;line-height:1}
+#sub{font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--gris);margin-top:5px}
+.vista{font-size:.78rem;font-weight:600;letter-spacing:.02em;text-transform:none}
+.chip{font-size:.63rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;padding-inline:13px}
+.resultados{font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;margin:4px 2px 14px}
+.subtipo{font-size:.58rem;letter-spacing:.18em;margin:0 2px 9px}
+.zona-titulo{margin:26px 2px 10px}
+.zona-titulo h2{font-family:var(--display);font-size:1.5rem;font-weight:400;text-transform:none;letter-spacing:-.01em;color:var(--texto)}
+.zona-titulo span{font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
+.veredicto{border-radius:20px;padding:22px 20px 18px;margin:2px 0 16px;box-shadow:none}
+.veredicto-frase{font-family:var(--display);font-size:2.9rem;font-weight:400;letter-spacing:-.02em;line-height:1}
+.veredicto-mas{font-size:.58rem;letter-spacing:.2em;margin-top:9px;opacity:.9}
+.veredicto-por{font-size:.82rem;line-height:1.45;margin-top:12px}
+.islas{gap:12px;margin-bottom:16px}
+.isla{border-radius:18px;padding:18px 16px 16px;box-shadow:none;border:1px solid var(--borde)}
+.isla-valor{font-family:var(--display);font-size:2.7rem;font-weight:400;letter-spacing:-.02em;line-height:1}
+.isla-etq{font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;margin-top:8px}
+.isla-det{font-size:.74rem;line-height:1.5;margin-top:12px}
+.isla.abierta{grid-column:1/-1}
+.nota-mini{font-size:.66rem;line-height:1.6;letter-spacing:.01em}
+.panel-mar h2{font-family:var(--display);font-weight:400;font-size:1.75rem;letter-spacing:-.01em}
+.metadato{font-size:.64rem;letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+.mar-dato{border-radius:16px;box-shadow:none}
+.mar-dato h3{font-family:var(--display);font-weight:400;font-size:1.15rem}
+.marea-dia{border-radius:12px}
+.marea-dia h4{font-size:.58rem;letter-spacing:.16em}
+.marea-h,.marea-m{font-variant-numeric:tabular-nums;font-weight:600;font-size:.8rem}
+.marea-tipo{font-size:.52rem;letter-spacing:.16em}
+.prox-marea{font-size:.8rem;letter-spacing:.02em}
+.cam{border-radius:18px;box-shadow:none;border:1px solid rgba(255,255,255,.08)}
+.cam-txt strong{font-family:var(--display);font-weight:400;font-size:1.12rem;letter-spacing:.01em}
+.mini .punto{font-size:.52rem;letter-spacing:.14em;font-weight:700}
+.pie h4{font-size:.58rem;letter-spacing:.18em}
+.pie{font-size:.74rem}
+.alerta-mar{border-radius:14px;font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+.caja-cab h3{font-family:var(--display);font-weight:400;font-size:1.5rem}
 </style>
 </head>
 <body>
