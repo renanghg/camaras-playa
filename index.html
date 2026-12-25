@@ -321,15 +321,14 @@ html[data-theme="oscuro"] .veredicto.no h2{color:#f87171}
   </div>
 </section>
 
-<div class="pie">
+<div class="pie" hidden>
   <h4>Cómo se ven</h4>
-  <p><b>En vivo:</b> video continuo comprobado en la fecha y hora de cada ficha. La foto de la tarjeta es una miniatura; el video se abre en el sitio de la cámara. <b>Captura:</b> imagen, sin video continuo confirmado. <b>Vista previa:</b> Mis Olas muestra un tramo corto y luego pide entrar a su Panel Web para seguir viendo.</p>
+  <p><b>En vivo:</b> video continuo comprobado. <b>Captura:</b> imagen fija. <b>Vista previa:</b> Mis Olas muestra un tramo corto y luego pide cuenta.</p>
   <h4>Fuentes</h4>
   <p>Mis Olas · <a href="https://misolas.com/cameras" target="_blank" rel="noopener">misolas.com/cameras</a><br>
   SkylineWebcams · <a href="https://www.skylinewebcams.com/es/webcam/peru.html" target="_blank" rel="noopener">skylinewebcams.com/peru</a></p>
-  <h4>Mar y oleaje</h4>
   <p><a href="https://www.dhn.mil.pe/portal/metarea/costera" target="_blank" rel="noopener">Reporte meteo-marino de la DHN</a> · <a href="https://www.dhn.mil.pe/portal/avisos-especiales" target="_blank" rel="noopener">Avisos especiales</a></p>
-  <p style="margin-top:14px">La hora de verificación no garantiza que la cámara siga disponible. Todas las horas son de Perú.</p>
+  <p style="margin-top:14px">Todas las horas son de Perú.</p>
 </div>
 
 <section id="ficha" aria-hidden="true">
@@ -686,6 +685,7 @@ function cambiarVista(v){
   $("vistaBtnHoy").setAttribute("aria-pressed", String(v==="hoy"));
   $("vistaBtnCamaras").setAttribute("aria-pressed", String(v==="camaras"));
   $("vistaBtnMareas").setAttribute("aria-pressed", String(v==="mareas"));
+  var pie=document.querySelector(".pie"); if(pie) pie.hidden = v!=="camaras";
   window.scrollTo(0,0);
 }
 document.addEventListener("click", function(e){
