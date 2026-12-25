@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#eef2f7">
-<title>Cámaras de playa · Lima y el litoral peruano</title>
+<title>Mar de Lima · cómo está hoy, cámaras y mareas</title>
 <style>
 :root{
   --fondo:#eef2f7; --tarjeta:#ffffff; --texto:#0f172a; --gris:#64748b;
@@ -167,6 +167,50 @@ html[data-theme="oscuro"] .chip.activo{color:#0b1220}
 .mareas{margin:6px 0;font-size:.82rem}
 .mareas div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--borde);padding:3px 0}
 .mareas dd{margin:0;font-weight:700}
+.mareas-tarjeta{grid-column:1/-1}
+.mar-dato .prox-marea{margin:2px 0 9px;font-size:.88rem;color:var(--texto)}
+.prox-marea b{color:var(--acento-fuerte)}
+.mareas-semana{display:grid;gap:7px}
+.marea-dia{border:1px solid var(--borde);border-radius:11px;padding:7px 9px;background:var(--chip)}
+.marea-dia h4{margin:0 0 5px;font-size:.72rem;letter-spacing:.5px;text-transform:uppercase;color:var(--gris);font-weight:750}
+.marea-dia.hoy{border-color:var(--acento)}
+.marea-dia.hoy h4{color:var(--acento-fuerte)}
+.marea-lista{display:grid;grid-template-columns:1fr 1fr;gap:5px 7px}
+.marea-item{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 5px;font-size:.78rem;border-radius:8px;padding:3px 6px;border:1px solid transparent}
+.marea-item .marea-h,.marea-item .marea-m{font-weight:700;color:var(--texto);font-variant-numeric:tabular-nums}
+.marea-item .marea-tipo{font-size:.63rem;text-transform:uppercase;letter-spacing:.4px;color:var(--gris);font-weight:750}
+.marea-item.pasada{opacity:.42}
+.marea-item.proxima{background:var(--acento-suave);border-color:var(--acento)}
+.marea-item.proxima .marea-h,.marea-item.proxima .marea-m,.marea-item.proxima .marea-tipo{color:var(--acento-fuerte)}
+.mareas-pie{margin:9px 0 0;font-size:.75rem;color:var(--gris)}
+.mareas-vencida{display:block;font-size:.8rem;color:var(--aviso-texto);background:var(--aviso);border:1px solid var(--aviso-borde);border-radius:9px;padding:7px 9px}
+
+/* Hoy */
+.veredicto{border-radius:16px;padding:14px 15px;margin:6px 0 14px;border:1px solid var(--borde);background:var(--tarjeta);box-shadow:var(--sombra-suave)}
+.veredicto .etq{font-size:.72rem;font-weight:750;letter-spacing:.8px;text-transform:uppercase;color:var(--gris)}
+.veredicto h2{margin:2px 0 6px;font-size:1.7rem;line-height:1.15;font-weight:800;letter-spacing:-.3px}
+.veredicto ul{margin:6px 0 0;padding-left:19px;font-size:.92rem}
+.veredicto li{margin:3px 0}
+.veredicto.si{border-left:6px solid #15803d}
+.veredicto.si h2{color:#15803d}
+.veredicto.ojo{border-left:6px solid #b45309}
+.veredicto.ojo h2{color:#b45309}
+.veredicto.no{border-left:6px solid #b91c1c}
+.veredicto.no h2{color:#b91c1c}
+html[data-theme="oscuro"] .veredicto.si h2{color:#4ade80}
+html[data-theme="oscuro"] .veredicto.ojo h2{color:#fbbf24}
+html[data-theme="oscuro"] .veredicto.no h2{color:#f87171}
+.hoy-rejilla{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+@media(min-width:650px){.hoy-rejilla{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.hoy-dato{border:1px solid var(--borde);background:var(--tarjeta);border-radius:14px;padding:11px 12px;box-shadow:var(--sombra-suave)}
+.hoy-dato h3{margin:0;font-size:.74rem;text-transform:uppercase;letter-spacing:.5px;color:var(--gris);font-weight:750}
+.hoy-dato .valor{display:block;font-size:1.55rem;font-weight:800;line-height:1.1;margin:4px 0 2px;color:var(--acento-fuerte);letter-spacing:-.5px}
+.hoy-dato .sub{display:block;font-size:.8rem;font-weight:650;color:var(--texto);margin-bottom:4px}
+.hoy-dato .fuente{display:block;font-size:.7rem;color:var(--gris);line-height:1.35}
+.hoy-dato.ancho{grid-column:1/-1}
+.hoy-dato a{color:var(--acento)}
+.avisos-hoy{margin-top:4px}
+.avisos-hoy .mar-dato{border-left:5px solid var(--aviso-borde)}
 
 /* ficha (panel) */
 #ficha{
@@ -208,16 +252,17 @@ html[data-theme="oscuro"] .chip.activo{color:#0b1220}
 <header id="cabecera">
   <div class="fila-titulo">
     <div style="flex:1 1 auto">
-      <h1>Cámaras de playa</h1>
-      <p id="sub">Vídeo en directo y vistas del litoral peruano</p>
+      <h1>Mar de Lima</h1>
+      <p id="sub">Cómo está el mar hoy · cámaras y mareas</p>
     </div>
     <button id="btnTema" aria-label="Cambiar tema">☾</button>
   </div>
   <div class="vistas" role="group" aria-label="Sección">
-    <button class="vista activo" id="mostrarCamaras" aria-pressed="true">Cámaras</button>
-    <button class="vista" id="mostrarMar" aria-pressed="false">Mar y avisos</button>
+    <button class="vista activo" id="vistaBtnHoy" aria-pressed="true">Hoy</button>
+    <button class="vista" id="vistaBtnCamaras" aria-pressed="false">Cámaras</button>
+    <button class="vista" id="vistaBtnMareas" aria-pressed="false">Mareas</button>
   </div>
-  <div class="controles" id="controlesCamaras">
+  <div class="controles" id="controlesCamaras" hidden>
   <div class="buscador">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
     <input id="buscar" type="search" aria-label="Buscar playa o distrito" placeholder="Buscar playa o distrito" autocomplete="off">
@@ -236,44 +281,21 @@ html[data-theme="oscuro"] .chip.activo{color:#0b1220}
 </header>
 
 <aside id="alertaMar" class="alerta-mar" aria-label="Avisos marítimos"></aside>
-<main id="contenido"></main>
-<section id="panelMar" class="panel-mar" hidden aria-label="Mar y avisos">
-  <h2>Mar de Lima y Callao</h2>
-  <p class="metadato">Actualizado el 25 dic 2026 a la 1:50 p. m. (hora de Perú). Resumen manual, no es un servicio de alertas en tiempo real.</p>
-  <p id="fechaReporte" class="aviso" hidden>Este reporte corresponde al 25 de diciembre. Consulta los boletines de la DHN para conocer las condiciones actuales.</p>
+
+<section id="vistaHoy" class="panel-mar" aria-label="Hoy"></section>
+
+<main id="contenido" hidden></main>
+
+<section id="vistaMareas" class="panel-mar" hidden aria-label="Mareas del Callao">
+  <h2>Mareas del Callao</h2>
+  <p class="metadato">Hoy y los próximos 6 días. <b>Predicción no oficial</b> de Meteo Consult, revisada el 25 dic 2026 a las 2:05 p. m. (hora de Perú).</p>
   <div class="mar-rejilla">
-    <article class="mar-dato">
-      <h3>Oleaje del noroeste</h3>
-      <p><strong>1,3 a 1,6 m</strong> en el litoral central (8° a 15° S), del <b>noroeste</b>. Dato regional, no altura de rompiente.</p>
-      <p><a href="https://www.dhn.mil.pe/portal/metarea/costera" target="_blank" rel="noopener">DHN · pronóstico costero</a> · 25 dic, 7:00 a. m. a 7:00 p. m.</p>
-    </article>
-    <article class="mar-dato">
-      <h3>Período de ola</h3>
-      <p>La DHN no publica el período en ese boletín. Para Redondo, el modelo de surf da <strong>9,8 s</strong>. No es una medición ni se aplica a toda la costa.</p>
-      <p><a href="https://wavesearch.pro/spots/redondo" target="_blank" rel="noopener">WaveSearch · Redondo</a> · 25 dic, 6:01 a. m.</p>
-    </article>
-    <article class="mar-dato">
-      <h3>Viento en Lima y Callao</h3>
-      <p>Sur-suroeste <strong>6 a 16 nudos</strong>, girando al sur, <strong>10 a 16 nudos</strong> por la tarde.</p>
-      <p><a href="https://www.dhn.mil.pe/portal/metarea/costera" target="_blank" rel="noopener">DHN · tramo 8° a 13° S</a> · 25 dic, 7:00 a. m. a 7:00 p. m.</p>
-    </article>
-    <article class="mar-dato">
-      <h3>Temperatura del agua · Callao</h3>
-      <p><strong>25,5 °C</strong>, promedio del <b>24 dic</b>. No hay lectura publicada del 25 en la tabla consultada.</p>
-      <p><a href="https://www.naylamp.dhn.mil.pe/tsm_tabla.php" target="_blank" rel="noopener">DHN · temperatura superficial</a> · promedio diario, sin hora puntual.</p>
-    </article>
-    <article class="mar-dato">
-      <h3>Mareas del Callao · 25 dic</h3>
-      <dl class="mareas"><div><dt>1:01 a. m. · Bajamar</dt><dd>0,28 m</dd></div><div><dt>5:49 a. m. · Pleamar</dt><dd>0,62 m</dd></div><div><dt>11:58 a. m. · Bajamar</dt><dd>−0,07 m</dd></div><div><dt>7:13 p. m. · Pleamar</dt><dd>1,15 m</dd></div></dl>
-      <p>Predicción de <a href="https://maritima.meteoconsult.es/tiempo-marino/horarios-de-mareas/callao-677/diciembre-2026" target="_blank" rel="noopener">Meteo Consult</a>. No fue posible leer los valores en la <a href="https://www.dhn.mil.pe/app/mareas/index.php?f=" target="_blank" rel="noopener">tabla oficial de la DHN</a>.</p>
+    <article class="mar-dato mareas-tarjeta">
+      <p class="prox-marea" id="proxMarea">—</p>
+      <div class="mareas-semana" id="mareasSemana"></div>
+      <p class="mareas-pie">La altura se mide desde el nivel medio del mar. Verifica la predicción con la <a href="https://www.dhn.mil.pe/app/mareas/index.php?f=" target="_blank" rel="noopener">tabla oficial de mareas de la DHN</a>, que no se pudo leer para esta página.</p>
     </article>
   </div>
-  <h2>Avisos marítimos de la DHN</h2>
-  <div class="mar-rejilla">
-    <article class="mar-dato aviso-detalle"><h3>Oleaje anómalo N.º 56-26</h3><p>Del 22 al 26 dic. El litoral centro baja a oleaje ligero desde la tarde del 25. El nivel elevado del mar puede aumentar el impacto en sectores abiertos o semiabiertos, sobre todo en pleamar.</p><a href="https://www.dhn.mil.pe/portal/avisos-especiales/5382" target="_blank" rel="noopener">Leer aviso oficial de oleaje ↗</a></article>
-    <article class="mar-dato aviso-detalle"><h3>Viento N.º 27-26</h3><p>Del 23 hasta la tarde del 25 dic, sin hora exacta de fin publicada. Entre Zorritos y Cerro Azul, viento del sureste y sur de hasta 17 nudos cerca de la costa y 20 nudos en mar abierto.</p><a href="https://www.dhn.mil.pe/portal/avisos-especiales/5370" target="_blank" rel="noopener">Leer aviso oficial de viento ↗</a></article>
-  </div>
-  <p class="metadato">Antes de entrar al mar, consulta <a href="https://www.dhn.mil.pe/portal/avisos-especiales" target="_blank" rel="noopener">los avisos vigentes de la DHN</a> y sigue las indicaciones locales. Una cámara no confirma que sea seguro entrar.</p>
 </section>
 
 <div class="pie">
@@ -522,32 +544,150 @@ setInterval(function(){
   }
 }, 60000);
 
-function cambiarVista(mar){
-  $("controlesCamaras").hidden = mar;
-  $("contenido").hidden = mar;
-  $("panelMar").hidden = !mar;
-  $("mostrarCamaras").classList.toggle("activo",!mar);
-  $("mostrarMar").classList.toggle("activo",mar);
-  $("mostrarCamaras").setAttribute("aria-pressed", String(!mar));
-  $("mostrarMar").setAttribute("aria-pressed", String(mar));
+/* ---------- Datos del día (resumen manual, se revisa a mano) ---------- */
+var HOY = {
+  fecha:"25 dic 2026", revisado:"2:05 p. m.",
+  olaMin:1.3, olaMax:1.6, olaDir:"noroeste",
+  olaFuente:"DHN · pronóstico costero, 7 a. m. a 7 p. m.",
+  periodo:9.8, periodoSpot:"Redondo",
+  periodoFuente:"WaveSearch · Redondo, 6:01 a. m.",
+  vientoMin:6, vientoMax:16, vientoTxt:"sur-suroeste, gira al sur por la tarde",
+  vientoFuente:"DHN · tramo 8° a 13° S, 7 a. m. a 7 p. m.",
+  agua:25.5, aguaTxt:"Callao, promedio del 24 dic",
+  aguaFuente:"DHN · temperatura superficial del mar"
+};
+var AVISOS = [
+  {n:"56-26", tipo:"Oleaje anómalo", desde:"2026-12-22T00:00:00-05:00", hasta:"2026-12-27T00:00:00-05:00",
+   zona:"Litoral centro, de Salaverry a San Juan de Marcona. Lima y Callao están dentro.",
+   vigencia:"Del 22 al 26 de diciembre. En Lima baja a oleaje ligero desde la tarde del 25.",
+   que:"El mar está más alto de lo normal. En Lima ya baja, pero con marea llena puede entrar agua en zonas abiertas.",
+   url:"https://www.dhn.mil.pe/portal/avisos-especiales/5382"},
+  {n:"27-26", tipo:"Viento", desde:"2026-12-23T12:00:00-05:00", hasta:"2026-12-26T00:00:00-05:00",
+   zona:"De Zorritos (Piura) a Cerro Azul (Cañete).",
+   vigencia:"Del 23 hasta la tarde del 25 de diciembre.",
+   que:"Viento del sureste y sur de hasta 17 nudos cerca de la costa y 20 en mar abierto. En Lima se siente como viento sur que desordena la superficie.",
+   url:"https://www.dhn.mil.pe/portal/avisos-especiales/5370"}
+];
+var MAREAS = [
+  {d:[2026,12,25], m:[["baja",1,1,"0,28"],["alta",5,49,"0,62"],["baja",11,58,"−0,07"],["alta",19,13,"1,15"]]},
+  {d:[2026,12,26], m:[["baja",1,54,"0,26"],["alta",6,48,"0,60"],["baja",12,49,"−0,03"],["alta",20,2,"1,13"]]},
+  {d:[2026,12,27], m:[["baja",2,49,"0,24"],["alta",7,50,"0,59"],["baja",13,42,"0,04"],["alta",20,52,"1,08"]]},
+  {d:[2026,12,28], m:[["baja",3,44,"0,22"],["alta",8,57,"0,58"],["baja",14,38,"0,14"],["alta",21,41,"1,01"]]},
+  {d:[2026,12,29], m:[["baja",4,39,"0,21"],["alta",10,13,"0,58"],["baja",15,39,"0,24"],["alta",22,32,"0,93"]]},
+  {d:[2026,12,30], m:[["baja",5,34,"0,19"],["alta",11,37,"0,61"],["baja",16,53,"0,34"],["alta",23,23,"0,83"]]},
+  {d:[2026,12,31], m:[["baja",6,27,"0,18"],["alta",13,3,"0,66"]]}
+];
+
+function num(x){ return String(x).replace(".", ","); }
+function mareaHora(h,m){ var ap = h>=12?"p. m.":"a. m."; var hh=h%12; if(hh===0) hh=12; return hh+":"+(m<10?"0"+m:m)+" "+ap; }
+function mareaDiaTxt(d){ var ds=["dom","lun","mar","mié","jue","vie","sáb"]; var ms=["ene","feb","mar","abr","may","jun","jul","ago","set","oct","nov","dic"]; var f=new Date(Date.UTC(d[0],d[1]-1,d[2])); return ds[f.getUTCDay()]+" "+d[2]+" "+ms[d[1]-1]; }
+function mareaMs(d,h,m){ return Date.UTC(d[0],d[1]-1,d[2],h,m)+5*3600000; }
+function hoyLima(){ var t=new Date(Date.now()-5*3600000); return [t.getUTCFullYear(),t.getUTCMonth()+1,t.getUTCDate()]; }
+function todasMareas(){ var o=[]; MAREAS.forEach(function(d){ d.m.forEach(function(t){ o.push({d:d.d,t:t,ms:mareaMs(d.d,t[1],t[2])}); }); }); return o; }
+function proximaMarea(tipo){ var ahora=Date.now(); var l=todasMareas().filter(function(x){return x.t[0]===tipo && x.ms>=ahora;}); l.sort(function(a,b){return a.ms-b.ms;}); return l[0]||null; }
+function cuandoTexto(d){ var h=hoyLima(), hoyMs=Date.UTC(h[0],h[1]-1,h[2]), diaMs=Date.UTC(d[0],d[1]-1,d[2]); if(diaMs===hoyMs) return "hoy"; if(diaMs===hoyMs+86400000) return "mañana"; return "el "+mareaDiaTxt(d); }
+function avisosVigentes(){ var a=Date.now(); return AVISOS.filter(function(x){ return a>=Date.parse(x.desde) && a<Date.parse(x.hasta); }); }
+
+function pintarMareas(){
+  var cont=$("mareasSemana"); if(!cont) return;
+  var h=hoyLima(), hoyMs=Date.UTC(h[0],h[1]-1,h[2]), ahora=Date.now(), html="", prox=null;
+  MAREAS.forEach(function(dia){
+    var diaMs=Date.UTC(dia.d[0],dia.d[1]-1,dia.d[2]);
+    if(diaMs<hoyMs) return;
+    var esHoy=diaMs===hoyMs, items="";
+    dia.m.forEach(function(t){
+      var ms=mareaMs(dia.d,t[1],t[2]), cls=ms<ahora?"pasada":"";
+      if(!prox && ms>=ahora){ prox={d:dia.d,t:t}; cls="proxima"; }
+      items+='<div class="marea-item '+cls+'"><span class="marea-tipo">'+(t[0]==="alta"?"Pleamar":"Bajamar")+'</span><span class="marea-h">'+mareaHora(t[1],t[2])+'</span><span class="marea-m">'+t[3]+' m</span></div>';
+    });
+    html+='<div class="marea-dia'+(esHoy?" hoy":"")+'"><h4>'+(esHoy?"Hoy · ":"")+mareaDiaTxt(dia.d)+'</h4><div class="marea-lista">'+items+'</div></div>';
+  });
+  cont.innerHTML=html;
+  var p=$("proxMarea");
+  if(prox){ p.innerHTML='Próxima marea: <b>'+(prox.t[0]==="alta"?"pleamar":"bajamar")+' '+cuandoTexto(prox.d)+' a las '+mareaHora(prox.t[1],prox.t[2])+'</b> · '+prox.t[3]+' m'; }
+  else { p.innerHTML='<span class="mareas-vencida">La tabla está vencida. Consulta la predicción de hoy en Meteo Consult o la tabla de la DHN.</span>'; }
 }
-$("mostrarCamaras").addEventListener("click",function(){cambiarVista(false);});
-$("mostrarMar").addEventListener("click",function(){cambiarVista(true);});
-function pintarAvisos(ahora){
-  var tabla = [
-    {desde:"2026-12-22T00:00:00-05:00", hasta:"2026-12-27T00:00:00-05:00", texto:"Oleaje anómalo 56-26 · hasta el 26 dic", url:"https://www.dhn.mil.pe/portal/avisos-especiales/5382"},
-    {desde:"2026-12-23T12:00:00-05:00", hasta:"2026-12-26T00:00:00-05:00", texto:"Viento 27-26 · hasta la tarde del 25 dic", url:"https://www.dhn.mil.pe/portal/avisos-especiales/5370"}
-  ];
-  var aplicables = tabla.filter(function(a){return ahora >= Date.parse(a.desde) && ahora < Date.parse(a.hasta);});
-  var bloq = $("alertaMar");
-  bloq.classList.toggle("neutral",!aplicables.length);
-  bloq.innerHTML = aplicables.length ? '<strong>⚠ Avisos marítimos de la DHN</strong><ul>' + aplicables.map(function(a){return '<li><a href="'+a.url+'" target="_blank" rel="noopener">'+a.texto+' ↗</a></li>';}).join("") + '</ul><span>Revisión del 25 dic 2026 · <a href="https://www.dhn.mil.pe/portal/avisos-especiales" target="_blank" rel="noopener">Ver boletines oficiales</a></span>' : '<a href="https://www.dhn.mil.pe/portal/avisos-especiales" target="_blank" rel="noopener">Consultar avisos marítimos vigentes de la DHN ↗</a><span>Esta página no comprueba avisos nuevos automáticamente.</span>';
-  $("fechaReporte").hidden = ahora >= Date.parse("2026-12-25T00:00:00-05:00") && ahora < Date.parse("2026-12-26T00:00:00-05:00");
+
+function evaluar(){
+  var razones=[], nivel=0;
+  if(HOY.olaMax < 1){ razones.push("Ola muy chica: no pasa de "+num(HOY.olaMax)+" m."); nivel=2; }
+  else if(HOY.olaMax > 2.2){ razones.push("Ola grande: hasta "+num(HOY.olaMax)+" m. Solo para quien ya tiene experiencia."); nivel=Math.max(nivel,1); }
+  else razones.push("Hay ola: de "+num(HOY.olaMin)+" a "+num(HOY.olaMax)+" m del "+HOY.olaDir+".");
+  if(HOY.periodo < 8){ razones.push("Mar corto: el período es de "+num(HOY.periodo)+" s, la ola llega sin fuerza."); nivel=Math.max(nivel,1); }
+  else razones.push("Ola con fuerza: período de "+num(HOY.periodo)+" s.");
+  if(HOY.vientoMax >= 18){ razones.push("Viento fuerte: hasta "+HOY.vientoMax+" nudos, sopla encima de la ola."); nivel=2; }
+  else if(HOY.vientoMax >= 14){ razones.push("Viento sur de hasta "+HOY.vientoMax+" nudos por la tarde: puede desordenar la superficie."); nivel=Math.max(nivel,1); }
+  else razones.push("Viento suave: hasta "+HOY.vientoMax+" nudos.");
+  avisosVigentes().forEach(function(a){
+    if(/oleaje/i.test(a.tipo)){ razones.push("Aviso de oleaje anómalo vigente ("+a.n+")."); nivel=Math.max(nivel,1); }
+    else if(/viento/i.test(a.tipo)){ razones.push("Aviso de viento vigente ("+a.n+")."); }
+  });
+  if(nivel===2) return {cls:"no", titulo:"Hoy no vale la pena", razones:razones};
+  if(nivel===1) return {cls:"ojo", titulo:"Hoy se puede, con cuidado", razones:razones};
+  return {cls:"si", titulo:"Hoy se puede", razones:razones};
 }
-pintarAvisos(Date.now());
-setInterval(function(){pintarAvisos(Date.now());},60000);
-pintar();
+function dato(titulo, valor, sub, fuente){
+  return '<article class="hoy-dato"><h3>'+titulo+'</h3><span class="valor">'+valor+'</span><span class="sub">'+sub+'</span><span class="fuente">'+fuente+'</span></article>';
+}
+function pintarHoy(){
+  var v=evaluar(), pa=proximaMarea("alta"), pb=proximaMarea("baja");
+  var html='<div class="veredicto '+v.cls+'"><span class="etq">Lectura rápida · sale de los datos de abajo</span><h2>'+v.titulo+'</h2><ul>'+v.razones.map(function(r){return "<li>"+r+"</li>";}).join("")+'</ul></div>';
+  html+='<p class="metadato">Resumen manual del '+HOY.fecha+', revisado a las '+HOY.revisado+' (hora de Perú). No es un servicio de alertas en tiempo real.</p>';
+  html+='<div class="hoy-rejilla">';
+  html+=dato("Oleaje", num(HOY.olaMin)+"–"+num(HOY.olaMax)+" m", "Del "+HOY.olaDir, HOY.olaFuente);
+  html+=dato("Período", num(HOY.periodo)+" s", HOY.periodoSpot+": ola con fuerza", HOY.periodoFuente);
+  html+=dato("Viento", HOY.vientoMin+"–"+HOY.vientoMax, "nudos · "+HOY.vientoTxt, HOY.vientoFuente);
+  html+=dato("Agua", num(HOY.agua)+" °C", HOY.aguaTxt, HOY.aguaFuente);
+  html+='<article class="hoy-dato ancho"><h3>Próximas mareas · Callao</h3>'+
+    '<span class="sub">Pleamar: <b>'+(pa?cuandoTexto(pa.d)+" "+mareaHora(pa.t[1],pa.t[2])+" · "+pa.t[3]+" m":"sin dato")+'</b></span>'+
+    '<span class="sub">Bajamar: <b>'+(pb?cuandoTexto(pb.d)+" "+mareaHora(pb.t[1],pb.t[2])+" · "+pb.t[3]+" m":"sin dato")+'</b></span>'+
+    '<span class="fuente">Meteo Consult · predicción no oficial. Tabla completa en «Mareas».</span></article>';
+  html+='</div>';
+  var av=avisosVigentes();
+  html+='<h2>Avisos vigentes</h2>';
+  if(av.length){
+    html+='<div class="mar-rejilla avisos-hoy">'+av.map(function(a){
+      return '<article class="mar-dato aviso-detalle"><h3>'+a.tipo+' N.º '+a.n+'</h3>'+
+        '<p><b>Zona:</b> '+a.zona+'</p><p><b>Vigencia:</b> '+a.vigencia+'</p><p>'+a.que+'</p>'+
+        '<a href="'+a.url+'" target="_blank" rel="noopener">Leer el aviso oficial ↗</a></article>';
+    }).join("")+'</div>';
+  } else {
+    html+='<p class="vacio">La DHN no tiene avisos marítimos vigentes para la costa peruana ahora. <a href="https://www.dhn.mil.pe/portal/avisos-especiales" target="_blank" rel="noopener">Ver boletines oficiales ↗</a></p>';
+  }
+  html+='<p class="metadato" style="margin-top:14px">Antes de entrar al mar, revisa <a href="https://www.dhn.mil.pe/portal/avisos-especiales" target="_blank" rel="noopener">los avisos de la DHN</a> y sigue las indicaciones de la capitanía. Una cámara no confirma que sea seguro entrar.</p>';
+  $("vistaHoy").innerHTML=html;
+}
+
+function pintarAvisos(){
+  var av=avisosVigentes(), bloq=$("alertaMar");
+  bloq.classList.toggle("neutral",!av.length);
+  bloq.innerHTML = av.length
+    ? '<strong>⚠ Avisos marítimos de la DHN</strong><ul>'+av.map(function(a){return '<li><a href="'+a.url+'" target="_blank" rel="noopener">'+a.tipo+' '+a.n+' · '+a.vigencia.split(".")[0]+' ↗</a></li>';}).join("")+'</ul><span>Revisión del '+HOY.fecha+' · <a href="https://www.dhn.mil.pe/portal/avisos-especiales" target="_blank" rel="noopener">Ver boletines oficiales</a></span>'
+    : '<a href="https://www.dhn.mil.pe/portal/avisos-especiales" target="_blank" rel="noopener">Consultar avisos marítimos vigentes de la DHN ↗</a><span>Sin avisos vigentes en la última revisión.</span>';
+}
+
+/* ---------- Pestañas ---------- */
+function cambiarVista(v){
+  $("vistaHoy").hidden = v!=="hoy";
+  $("controlesCamaras").hidden = v!=="camaras";
+  $("contenido").hidden = v!=="camaras";
+  $("vistaMareas").hidden = v!=="mareas";
+  $("vistaBtnHoy").classList.toggle("activo", v==="hoy");
+  $("vistaBtnCamaras").classList.toggle("activo", v==="camaras");
+  $("vistaBtnMareas").classList.toggle("activo", v==="mareas");
+  $("vistaBtnHoy").setAttribute("aria-pressed", String(v==="hoy"));
+  $("vistaBtnCamaras").setAttribute("aria-pressed", String(v==="camaras"));
+  $("vistaBtnMareas").setAttribute("aria-pressed", String(v==="mareas"));
+  window.scrollTo(0,0);
+}
+$("vistaBtnHoy").addEventListener("click",function(){cambiarVista("hoy");});
+$("vistaBtnCamaras").addEventListener("click",function(){cambiarVista("camaras");});
+$("vistaBtnMareas").addEventListener("click",function(){cambiarVista("mareas");});
+
+pintarHoy(); pintarMareas(); pintarAvisos(); pintar();
+setInterval(function(){ pintarHoy(); pintarMareas(); pintarAvisos(); }, 60000);
 </script>
 </body>
 </html>
+
 
