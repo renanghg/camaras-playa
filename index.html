@@ -83,18 +83,17 @@ main{padding:14px 14px 4px;max-width:760px;margin:0 auto}
 .distrito .n{font-size:.75rem;color:var(--gris);font-weight:650}
 .distrito .playas{font-size:.75rem;color:var(--acento);font-weight:650}
 
-.rejilla{display:grid;grid-template-columns:1fr;gap:10px}
-@media(min-width:560px){.rejilla{grid-template-columns:1fr 1fr}}
+.rejilla{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(min-width:700px){.rejilla{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 .cam{
-  display:flex;gap:11px;align-items:stretch;width:100%;text-align:left;
-  background:var(--tarjeta);border:1px solid var(--borde);border-radius:16px;
-  padding:9px;box-shadow:var(--sombra-suave);cursor:pointer;color:inherit;
-  transition:transform .12s ease;
+  position:relative;display:block;width:100%;text-align:left;padding:0;overflow:hidden;
+  background:#0b1220;border:1px solid var(--borde);border-radius:16px;aspect-ratio:4/3;
+  box-shadow:var(--sombra-suave);cursor:pointer;color:#fff;transition:transform .12s ease;
 }
 .cam:active{transform:scale(.985)}
 .mini{
-  position:relative;flex:0 0 108px;width:108px;height:78px;border-radius:11px;overflow:hidden;
+  position:absolute;inset:0;width:100%;height:100%;border-radius:0;overflow:hidden;
   background:linear-gradient(160deg,#94a3b8,#cbd5e1);
 }
 html[data-theme="oscuro"] .mini{background:linear-gradient(160deg,#1e293b,#334155)}
@@ -106,10 +105,9 @@ html[data-theme="oscuro"] .mini{background:linear-gradient(160deg,#1e293b,#33415
 }
 .mini .punto i{width:6px;height:6px;border-radius:50%;background:var(--vivo);display:block}
 .mini .punto.cap i{background:#38bdf8}
-.cam-txt{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:3px}
-.cam-txt strong{font-size:.98rem;font-weight:700;line-height:1.25}
-.cam-txt small{font-size:.76rem;color:var(--gris);font-weight:600}
-.cam-txt em{font-size:.7rem;color:var(--acento);font-style:normal;font-weight:700;letter-spacing:.2px}
+.cam-txt{position:absolute;left:0;right:0;bottom:0;padding:26px 9px 8px;background:linear-gradient(transparent,rgba(9,14,26,.88))}
+.cam-txt strong{display:block;color:#fff;font-size:.9rem;font-weight:750;line-height:1.2;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.cam-txt small,.cam-txt em{display:none}
 
 .vacio{
   border:1px dashed var(--borde);border-radius:14px;padding:11px 13px;
@@ -148,7 +146,7 @@ html[data-theme="oscuro"] .chip.activo{color:#0b1220}
 .vistas{display:flex;gap:6px;margin-top:7px}
 .vista{border:1px solid var(--borde);background:var(--tarjeta);color:var(--texto);border-radius:10px;padding:7px 13px;min-height:34px;font-weight:700;font-size:.85rem;cursor:pointer}
 .vista.activo{background:var(--acento-suave);color:var(--acento-fuerte);border-color:var(--acento)}
-.alerta-mar{max-width:732px;margin:12px auto 4px;padding:9px 12px;background:var(--aviso);color:var(--aviso-texto);border:1px solid var(--aviso-borde);border-left:5px solid var(--aviso-texto);border-radius:12px;font-size:.81rem}
+.alerta-mar{display:flex;align-items:center;justify-content:space-between;gap:8px;max-width:732px;margin:10px auto 4px;padding:8px 12px;background:var(--aviso);color:var(--aviso-texto);border:1px solid var(--aviso-borde);border-left:5px solid var(--aviso-texto);border-radius:12px;font-size:.81rem}
 @media(max-width:760px){.alerta-mar{margin-inline:14px}}
 .alerta-mar a{color:inherit;font-weight:700;text-underline-offset:2px}
 .alerta-mar strong,.alerta-mar span{display:block}
@@ -211,6 +209,31 @@ html[data-theme="oscuro"] .veredicto.no h2{color:#f87171}
 .hoy-dato a{color:var(--acento)}
 .avisos-hoy{margin-top:4px}
 .avisos-hoy .mar-dato{border-left:5px solid var(--aviso-borde)}
+/* Islas de datos */
+.veredicto{display:block;width:100%;text-align:left;border-radius:18px;padding:16px 16px 14px;margin:2px 0 12px;border:0;cursor:pointer;box-shadow:var(--sombra-suave);color:#fff}
+.veredicto.si{background:#15803d}
+.veredicto.ojo{background:#b45309}
+.veredicto.no{background:#b91c1c}
+.veredicto-frase{display:block;font-size:1.9rem;font-weight:850;line-height:1.1;letter-spacing:-.5px}
+.veredicto-mas{display:inline-block;margin-top:6px;font-size:.72rem;font-weight:750;letter-spacing:.6px;text-transform:uppercase;opacity:.85}
+.veredicto-por{display:none;margin:10px 0 0;padding-left:18px;font-size:.88rem;line-height:1.35}
+.veredicto.abierta .veredicto-por{display:block}
+.veredicto-por li{margin:4px 0}
+.islas{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 12px}
+@media(min-width:700px){.islas{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.isla{display:block;text-align:left;background:var(--tarjeta);border:1px solid var(--borde);border-radius:16px;padding:13px 12px;box-shadow:var(--sombra-suave);cursor:pointer;color:var(--texto)}
+.isla:active{transform:scale(.985)}
+.isla-valor{display:block;font-size:1.75rem;font-weight:850;line-height:1.05;letter-spacing:-.6px;color:var(--acento-fuerte)}
+.isla-etq{display:block;margin-top:3px;font-size:.8rem;font-weight:750;text-transform:lowercase;color:var(--gris);letter-spacing:.2px}
+.isla-det{display:none;margin-top:8px;font-size:.78rem;color:var(--gris);line-height:1.35;font-weight:500}
+.isla-det a{color:var(--acento);font-weight:700}
+.isla.abierta{grid-column:1/-1}
+.isla.abierta .isla-det{display:block}
+.isla-aviso{background:var(--aviso);border-color:var(--aviso-borde);color:var(--aviso-texto)}
+.isla-aviso .isla-valor{color:var(--aviso-texto)}
+.isla-aviso .isla-etq,.isla-aviso .isla-det{color:var(--aviso-texto)}
+.nota-mini{margin:2px 2px 16px;font-size:.72rem;color:var(--gris);line-height:1.4}
+
 
 /* ficha (panel) */
 #ficha{
@@ -288,7 +311,7 @@ html[data-theme="oscuro"] .veredicto.no h2{color:#f87171}
 
 <section id="vistaMareas" class="panel-mar" hidden aria-label="Mareas del Callao">
   <h2>Mareas del Callao</h2>
-  <p class="metadato">Hoy y los próximos 6 días. <b>Predicción no oficial</b> de Meteo Consult, revisada el 25 dic 2026 a las 2:05 p. m. (hora de Perú).</p>
+  <p class="metadato">Predicción no oficial de Meteo Consult · revisada el 25 dic, 2:05 p. m.</p>
   <div class="mar-rejilla">
     <article class="mar-dato mareas-tarjeta">
       <p class="prox-marea" id="proxMarea">—</p>
@@ -431,15 +454,13 @@ function filtradas(){
 }
 function tarjeta(c, tipo){
   var vivo = c.tipo === "vivo";
-  var afuera = c.fuente + " · se abre en su sitio";
   var badge = '<span class="punto ' + c.tipo + '"><i></i>' + tipo.badge + '</span>';
   var html = '<span class="mini">' + badge + (c.foto ? '<img loading="lazy" alt="" referrerpolicy="no-referrer" src="' + c.foto + '">' : '') + '</span>' +
-    '<span class="cam-txt"><strong>' + c.nombre + '</strong><small>' + c.playa + ' · ' + c.distrito + '</small>' +
-    (vivo ? '<small>Verificada: ' + c.verificada + '</small><em>' + afuera + ' ↗</em>' :
-      '<em>' + c.fuente + (c.tipo === "previa" ? ' · vista limitada' : ' · imagen') + '</em>') + '</span>';
+    '<span class="cam-txt"><strong>' + c.nombre + '</strong></span>';
   return vivo ? '<a class="cam" href="' + c.pagina + '" target="_blank" rel="noopener">' + html + '</a>' :
     '<button class="cam" data-id="' + c.id + '">' + html + '</button>';
 }
+
 function pintar(){
   var lista = filtradas();
   var zona = estado.zona === "lima" ? "Costa Verde y Lima sur" : "Resto del litoral peruano";
@@ -622,39 +643,26 @@ function evaluar(){
     if(/oleaje/i.test(a.tipo)){ razones.push("Aviso de oleaje anómalo vigente ("+a.n+")."); nivel=Math.max(nivel,1); }
     else if(/viento/i.test(a.tipo)){ razones.push("Aviso de viento vigente ("+a.n+")."); }
   });
-  if(nivel===2) return {cls:"no", titulo:"Hoy no vale la pena", razones:razones};
-  if(nivel===1) return {cls:"ojo", titulo:"Hoy se puede, con cuidado", razones:razones};
-  return {cls:"si", titulo:"Hoy se puede", razones:razones};
+  if(nivel===2) return {cls:"no", titulo:"No vale la pena", razones:razones};
+  if(nivel===1) return {cls:"ojo", titulo:"Con cuidado", razones:razones};
+  return {cls:"si", titulo:"Se puede", razones:razones};
 }
-function dato(titulo, valor, sub, fuente){
-  return '<article class="hoy-dato"><h3>'+titulo+'</h3><span class="valor">'+valor+'</span><span class="sub">'+sub+'</span><span class="fuente">'+fuente+'</span></article>';
+function isla(valor, etq, det, cls){
+  return '<div class="isla '+(cls||'')+'" role="button" tabindex="0"><span class="isla-valor">'+valor+'</span><span class="isla-etq">'+etq+'</span><span class="isla-det">'+det+'</span></div>';
 }
 function pintarHoy(){
-  var v=evaluar(), pa=proximaMarea("alta"), pb=proximaMarea("baja");
-  var html='<div class="veredicto '+v.cls+'"><span class="etq">Lectura rápida · sale de los datos de abajo</span><h2>'+v.titulo+'</h2><ul>'+v.razones.map(function(r){return "<li>"+r+"</li>";}).join("")+'</ul></div>';
-  html+='<p class="metadato">Resumen manual del '+HOY.fecha+', revisado a las '+HOY.revisado+' (hora de Perú). No es un servicio de alertas en tiempo real.</p>';
-  html+='<div class="hoy-rejilla">';
-  html+=dato("Oleaje", num(HOY.olaMin)+"–"+num(HOY.olaMax)+" m", "Del "+HOY.olaDir, HOY.olaFuente);
-  html+=dato("Período", num(HOY.periodo)+" s", HOY.periodoSpot+": ola con fuerza", HOY.periodoFuente);
-  html+=dato("Viento", HOY.vientoMin+"–"+HOY.vientoMax, "nudos · "+HOY.vientoTxt, HOY.vientoFuente);
-  html+=dato("Agua", num(HOY.agua)+" °C", HOY.aguaTxt, HOY.aguaFuente);
-  html+='<article class="hoy-dato ancho"><h3>Próximas mareas · Callao</h3>'+
-    '<span class="sub">Pleamar: <b>'+(pa?cuandoTexto(pa.d)+" "+mareaHora(pa.t[1],pa.t[2])+" · "+pa.t[3]+" m":"sin dato")+'</b></span>'+
-    '<span class="sub">Bajamar: <b>'+(pb?cuandoTexto(pb.d)+" "+mareaHora(pb.t[1],pb.t[2])+" · "+pb.t[3]+" m":"sin dato")+'</b></span>'+
-    '<span class="fuente">Meteo Consult · predicción no oficial. Tabla completa en «Mareas».</span></article>';
-  html+='</div>';
-  var av=avisosVigentes();
-  html+='<h2>Avisos vigentes</h2>';
-  if(av.length){
-    html+='<div class="mar-rejilla avisos-hoy">'+av.map(function(a){
-      return '<article class="mar-dato aviso-detalle"><h3>'+a.tipo+' N.º '+a.n+'</h3>'+
-        '<p><b>Zona:</b> '+a.zona+'</p><p><b>Vigencia:</b> '+a.vigencia+'</p><p>'+a.que+'</p>'+
-        '<a href="'+a.url+'" target="_blank" rel="noopener">Leer el aviso oficial ↗</a></article>';
-    }).join("")+'</div>';
-  } else {
-    html+='<p class="vacio">La DHN no tiene avisos marítimos vigentes para la costa peruana ahora. <a href="https://www.dhn.mil.pe/portal/avisos-especiales" target="_blank" rel="noopener">Ver boletines oficiales ↗</a></p>';
-  }
-  html+='<p class="metadato" style="margin-top:14px">Antes de entrar al mar, revisa <a href="https://www.dhn.mil.pe/portal/avisos-especiales" target="_blank" rel="noopener">los avisos de la DHN</a> y sigue las indicaciones de la capitanía. Una cámara no confirma que sea seguro entrar.</p>';
+  var v=evaluar(), pa=proximaMarea("alta"), av=avisosVigentes();
+  var html='<div class="veredicto '+v.cls+'" role="button" tabindex="0"><span class="veredicto-frase">'+v.titulo+'</span><span class="veredicto-mas">por qué</span><ul class="veredicto-por">'+v.razones.map(function(r){return "<li>"+r+"</li>";}).join("")+'</ul></div>';
+  html+='<div class="islas">';
+  html+=isla(num(HOY.olaMin)+"–"+num(HOY.olaMax)+" m","ola","Del "+HOY.olaDir+". Altura mar adentro, no de la rompiente.<br>"+HOY.olaFuente);
+  html+=isla(num(HOY.periodo)+" s","periodo","Ola con fuerza. Dato de "+HOY.periodoSpot+", no de toda la costa.<br>"+HOY.periodoFuente);
+  html+=isla(HOY.vientoMin+"–"+HOY.vientoMax,"nudos","Viento "+HOY.vientoTxt+".<br>"+HOY.vientoFuente);
+  html+=isla(num(HOY.agua)+" °C","agua",HOY.aguaTxt+".<br>"+HOY.aguaFuente);
+  html+=isla(pa?mareaHora(pa.t[1],pa.t[2]):"—", pa?(pa.t[0]==="alta"?"pleamar":"bajamar"):"marea", pa?(pa.t[3]+" m · "+cuandoTexto(pa.d)+". Meteo Consult, predicción no oficial. Tabla completa en «Mareas»."):"Sin dato de marea.");
+  av.forEach(function(a){
+    html+=isla("⚠ "+a.n, a.tipo.toLowerCase(), "<b>Zona:</b> "+a.zona+"<br><b>Vigencia:</b> "+a.vigencia+"<br>"+a.que+'<br><a href="'+a.url+'" target="_blank" rel="noopener">Aviso oficial ↗</a>', "isla-aviso");
+  });
+  html+='</div><p class="nota-mini">Resumen manual del '+HOY.fecha+', revisado a las '+HOY.revisado+' (hora de Perú). Toca cada isla para ver la fuente y la hora. No es un servicio de alertas en tiempo real.</p>';
   $("vistaHoy").innerHTML=html;
 }
 
@@ -662,8 +670,8 @@ function pintarAvisos(){
   var av=avisosVigentes(), bloq=$("alertaMar");
   bloq.classList.toggle("neutral",!av.length);
   bloq.innerHTML = av.length
-    ? '<strong>⚠ Avisos marítimos de la DHN</strong><ul>'+av.map(function(a){return '<li><a href="'+a.url+'" target="_blank" rel="noopener">'+a.tipo+' '+a.n+' · '+a.vigencia.split(".")[0]+' ↗</a></li>';}).join("")+'</ul><span>Revisión del '+HOY.fecha+' · <a href="https://www.dhn.mil.pe/portal/avisos-especiales" target="_blank" rel="noopener">Ver boletines oficiales</a></span>'
-    : '<a href="https://www.dhn.mil.pe/portal/avisos-especiales" target="_blank" rel="noopener">Consultar avisos marítimos vigentes de la DHN ↗</a><span>Sin avisos vigentes en la última revisión.</span>';
+    ? '<a href="https://www.dhn.mil.pe/portal/avisos-especiales" target="_blank" rel="noopener"><strong>⚠ Avisos DHN '+av.map(function(a){return a.n;}).join(" · ")+'</strong></a><span>revisión '+HOY.fecha+'</span>'
+    : '<a href="https://www.dhn.mil.pe/portal/avisos-especiales" target="_blank" rel="noopener">Sin avisos DHN vigentes ↗</a><span>revisión '+HOY.fecha+'</span>';
 }
 
 /* ---------- Pestañas ---------- */
@@ -680,6 +688,11 @@ function cambiarVista(v){
   $("vistaBtnMareas").setAttribute("aria-pressed", String(v==="mareas"));
   window.scrollTo(0,0);
 }
+document.addEventListener("click", function(e){
+  if(e.target.tagName === "A") return;
+  var el = e.target.closest(".isla, .veredicto");
+  if(el) el.classList.toggle("abierta");
+});
 $("vistaBtnHoy").addEventListener("click",function(){cambiarVista("hoy");});
 $("vistaBtnCamaras").addEventListener("click",function(){cambiarVista("camaras");});
 $("vistaBtnMareas").addEventListener("click",function(){cambiarVista("mareas");});
