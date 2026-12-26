@@ -466,10 +466,11 @@ function subzona(c){
 function filtradas(){
   return CAMARAS.filter(function(c){ return estado.tipo === "todas" || c.tipo === estado.tipo; });
 }
+var SELLO = Date.now();  /* fuerza que cada visita pida la miniatura fresca: Mis Olas la sirve como "immutable" */
 function tarjeta(c, tipo){
   var vivo = c.tipo === "vivo";
   var badge = '<span class="punto ' + c.tipo + '"><i></i>' + tipo.badge + '</span>';
-  var html = '<span class="mini">' + badge + (c.foto ? '<img loading="lazy" alt="" referrerpolicy="no-referrer" src="' + c.foto + '">' : '') + '</span>' +
+  var html = '<span class="mini">' + badge + (c.foto ? '<img loading="lazy" alt="" referrerpolicy="no-referrer" src="' + c.foto + '?t=' + SELLO + '">' : '') + '</span>' +
     '<span class="cam-txt"><strong>' + c.nombre + '</strong></span>';
   return vivo ? '<a class="cam" href="' + c.pagina + '" target="_blank" rel="noopener">' + html + '</a>' :
     '<button class="cam" data-id="' + c.id + '">' + html + '</button>';
