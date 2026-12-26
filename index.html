@@ -746,6 +746,7 @@ function refrescarImagenes(){
       var base = img.getAttribute("src").split("?")[0];
       var url = base + "?t=" + sello;
       var probe = new Image();
+      probe.referrerPolicy = "no-referrer";  /* Skyline devuelve una imagen vacía si recibe Referer */
       probe.onload = function(){ img.setAttribute("src", url); puestas++; };
       probe.onerror = function(){ /* sin red o imagen caída: se queda la anterior */ };
       probe.src = url;
