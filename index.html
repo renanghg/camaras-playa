@@ -238,6 +238,7 @@ html[data-theme="oscuro"] .veredicto.no h2{color:#f87171}
 
 
 .mar-dato.corrientes{grid-column:1/-1}
+.mareas-mas{display:inline-block;margin:4px 0 2px;padding:8px 2px;background:none;border:0;color:var(--acento);font-size:.82rem;font-weight:650;text-decoration:underline;cursor:pointer}
 .corrientes-nota{margin:0 0 10px;font-size:.78rem;color:var(--gris);line-height:1.5}
 .corrientes-marco{border-radius:14px;overflow:hidden;background:var(--chip);border:1px solid var(--borde);display:flex;align-items:center;justify-content:center;min-height:180px}
 .corrientes-btn{border:1px solid var(--acento);background:var(--acento-suave);color:var(--acento-fuerte);font-weight:700;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:13px 22px;border-radius:999px;cursor:pointer}
@@ -606,9 +607,10 @@ function proximaMarea(tipo){ var ahora=Date.now(); var l=todasMareas().filter(fu
 function cuandoTexto(d){ var h=hoyLima(), hoyMs=Date.UTC(h[0],h[1]-1,h[2]), diaMs=Date.UTC(d[0],d[1]-1,d[2]); if(diaMs===hoyMs) return "hoy"; if(diaMs===hoyMs+86400000) return "mañana"; return "el "+mareaDiaTxt(d); }
 function avisosVigentes(){ var a=Date.now(); return AVISOS.filter(function(x){ return a>=Date.parse(x.desde) && a<Date.parse(x.hasta); }); }
 
+var mareasAbierto = false;
 function pintarMareas(){
   var cont=$("mareasSemana"); if(!cont) return;
-  var h=hoyLima(), hoyMs=Date.UTC(h[0],h[1]-1,h[2]), ahora=Date.now(), html="", prox=null;
+  var h=hoyLima(), hoyMs=Date.UTC(h[0],h[1]-1,h[2]), ahora=Date.now(), dias=[], prox=null;
   MAREAS.forEach(function(dia){
     var diaMs=Date.UTC(dia.d[0],dia.d[1]-1,dia.d[2]);
     if(diaMs<hoyMs) return;
@@ -618,9 +620,17 @@ function pintarMareas(){
       if(!prox && ms>=ahora){ prox={d:dia.d,t:t}; cls="proxima"; }
       items+='<div class="marea-item '+cls+'"><span class="marea-tipo">'+(t[0]==="alta"?"Pleamar":"Bajamar")+'</span><span class="marea-h">'+mareaHora(t[1],t[2])+'</span><span class="marea-m">'+t[3]+' m</span></div>';
     });
-    html+='<div class="marea-dia'+(esHoy?" hoy":"")+'"><h4>'+(esHoy?"Hoy · ":"")+mareaDiaTxt(dia.d)+'</h4><div class="marea-lista">'+items+'</div></div>';
+    dias.push('<div class="marea-dia'+(esHoy?" hoy":"")+'"><h4>'+(esHoy?"Hoy · ":"")+mareaDiaTxt(dia.d)+'</h4><div class="marea-lista">'+items+'</div></div>');
   });
+  var primeros=dias.slice(0,3), resto=dias.slice(3);
+  var html=primeros.join("");
+  if(resto.length){
+    html+='<div id="mareasMas"'+(mareasAbierto?'':' hidden')+'>'+resto.join("")+'</div>';
+    html+='<button type="button" class="mareas-mas" id="mareasMasBtn">'+(mareasAbierto?"Ver menos":"Ver más días")+'</button>';
+  }
   cont.innerHTML=html;
+  var btn=$("mareasMasBtn");
+  if(btn) btn.addEventListener("click", function(){ mareasAbierto=!mareasAbierto; pintarMareas(); });
   var p=$("proxMarea");
   if(prox){ p.innerHTML='Próxima marea: <b>'+(prox.t[0]==="alta"?"pleamar":"bajamar")+' '+cuandoTexto(prox.d)+' a las '+mareaHora(prox.t[1],prox.t[2])+'</b> · '+prox.t[3]+' m'; }
   else { p.innerHTML='<span class="mareas-vencida">La tabla está vencida. Consulta la predicción de hoy en Meteo Consult o la tabla de la DHN.</span>'; }
