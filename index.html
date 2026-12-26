@@ -243,6 +243,14 @@ html[data-theme="oscuro"] .veredicto.no h2{color:#f87171}
 
 
 
+
+/* Barra de refresco */
+.refresco{display:flex;align-items:center;gap:10px;flex-wrap:wrap;max-width:760px;margin:10px auto 0;padding:0 14px}
+.refresco-btn{min-height:42px;padding:10px 15px;border-radius:999px;border:1px solid var(--borde);background:var(--tarjeta);color:var(--texto);font-size:.84rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px;box-shadow:var(--sombra-suave)}
+.refresco-btn:active{transform:scale(.97)}
+.refresco-info{font-size:.68rem;color:var(--gris);line-height:1.4;flex:1 1 auto;min-width:160px}
+.refresco-ok{font-size:.7rem;font-weight:700;color:#15803d;opacity:0;transition:opacity .3s ease}
+.refresco-ok.visible{opacity:1}
 .mar-dato.corrientes{grid-column:1/-1}
 .mareas-mas{display:inline-block;margin:4px 0 2px;padding:8px 2px;background:none;border:0;color:var(--acento);font-size:.82rem;font-weight:650;text-decoration:underline;cursor:pointer}
 .corrientes-nota{margin:0 0 10px;font-size:.78rem;color:var(--gris);line-height:1.5}
@@ -312,6 +320,11 @@ html[data-theme="oscuro"] .veredicto.no h2{color:#f87171}
 </header>
 
 <aside id="alertaMar" class="alerta-mar" aria-label="Avisos marítimos"></aside>
+<div class="refresco" id="barraRefresco">
+  <button type="button" class="refresco-btn" id="btnRefrescar" aria-label="Volver a pedir las imágenes de las cámaras">↻ Actualizar</button>
+  <span class="refresco-info" id="refrescoInfo"></span>
+  <span class="refresco-ok" id="refrescoOk" role="status" aria-live="polite"></span>
+</div>
 
 <section id="vistaHoy" class="panel-mar" aria-label="Hoy"></section>
 
@@ -694,6 +707,7 @@ function cambiarVista(v){
   $("controlesCamaras").hidden = v!=="camaras";
   $("contenido").hidden = v!=="camaras";
   $("vistaMareas").hidden = v!=="mareas";
+  var br=$("barraRefresco"); if(br) br.hidden = v==="mareas";
   $("vistaBtnHoy").classList.toggle("activo", v==="hoy");
   $("vistaBtnCamaras").classList.toggle("activo", v==="camaras");
   $("vistaBtnMareas").classList.toggle("activo", v==="mareas");
@@ -715,8 +729,42 @@ $("vistaBtnMareas").addEventListener("click",function(){cambiarVista("mareas");}
 $("corrientesBtn").addEventListener("click", function(){
   $("corrientesMarco").innerHTML = '<iframe title="Corrientes en la costa de Lima (pronóstico)" src="https://embed.windy.com/embed2.html?lat=-12.05&lon=-77.15&detailLat=-12.05&detailLon=-77.15&width=390&height=520&zoom=7&level=surface&overlay=currents&product=ecmwf&calendar=now&type=map&location=coordinates&metricWind=kt&metricTemp=%C2%B0C&radarRange=-1" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allow="fullscreen"></iframe>';
 });
-pintarHoy(); pintarMareas(); pintarAvisos(); pintar();
-setInterval(function(){ pintarHoy(); pintarMareas(); pintarAvisos(); }, 60000);
+var HORAS_PASE = [6, 9, 12, 15, 18];
+function hora12(h, m){ var ap = h >= 12 ? "p. m." : "a. m."; var hh = h % 12; if(hh === 0) hh = 12; return hh + ":" + (m < 10 ? "0" + m : m) + " " + ap; }
+function pintarRefresco(){
+  var t = new Date(Date.now() - 5 * 3600000), h = t.getUTCHours(), prox = null, manana = false;
+  for(var i = 0; i < HORAS_PASE.length; i++){ if(HORAS_PASE[i] > h){ prox = HORAS_PASE[i]; break; } }
+  if(prox === null){ prox = HORAS_PASE[0]; manana = true; }
+  var el = $("refrescoInfo");
+  if(el) el.innerHTML = "Datos del mar revisados a las " + HOY.revisado + " · próxima revisión " + (manana ? "mañana" : "hoy") + " a las " + hora12(prox, 0) + ". El botón solo vuelve a pedir las imágenes.";
+}
+function refrescarImagenes(){
+  var sello = Date.now(), puestas = 0;
+  var imgs = document.querySelectorAll(".mini img");
+  for(var i = 0; i < imgs.length; i++){
+    (function(img){
+      var base = img.getAttribute("src").split("?")[0];
+      var url = base + "?t=" + sello;
+      var probe = new Image();
+      probe.onload = function(){ img.setAttribute("src", url); puestas++; };
+      probe.onerror = function(){ /* sin red o imagen caída: se queda la anterior */ };
+      probe.src = url;
+    })(imgs[i]);
+  }
+  var f = document.querySelector("#corrientesMarco iframe");
+  if(f && navigator.onLine !== false){
+    var src = f.getAttribute("src").split("&_r=")[0];
+    f.setAttribute("src", src + "&_r=" + sello);
+  }
+  var ok = $("refrescoOk");
+  ok.textContent = "Actualizado " + hora12(new Date(Date.now() - 5 * 3600000).getUTCHours(), new Date(Date.now() - 5 * 3600000).getUTCMinutes());
+  ok.classList.add("visible");
+  clearTimeout(ok._t);
+  ok._t = setTimeout(function(){ ok.classList.remove("visible"); }, 4000);
+}
+$("btnRefrescar").addEventListener("click", refrescarImagenes);
+pintarHoy(); pintarMareas(); pintarAvisos(); pintarRefresco(); pintar();
+setInterval(function(){ pintarHoy(); pintarMareas(); pintarAvisos(); pintarRefresco(); }, 60000);
 </script>
 </body>
 </html>
