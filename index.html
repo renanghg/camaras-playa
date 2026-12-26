@@ -332,7 +332,7 @@ html[data-theme="oscuro"] .veredicto.no h2{color:#f87171}
 
 <section id="vistaMareas" class="panel-mar" hidden aria-label="Mareas del Callao">
   <h2>Mareas del Callao</h2>
-  <p class="metadato">Predicción no oficial de Meteo Consult · revisada el 25 dic, 2:05 p. m.</p>
+  <p class="metadato">Predicción no oficial de Meteo Consult · revisada el 26 dic, 6:12 a. m.</p>
   <div class="mar-rejilla">
     <article class="mar-dato mareas-tarjeta">
       <p class="prox-marea" id="proxMarea">—</p>
@@ -585,11 +585,11 @@ setInterval(function(){
 
 /* ---------- Datos del día (resumen manual, se revisa a mano) ---------- */
 var HOY = {
-  fecha:"25 dic 2026", revisado:"2:05 p. m.",
-  olaMin:1.3, olaMax:1.6, olaDir:"noroeste",
+  fecha:"26 dic 2026", revisado:"6:12 a. m.",
+  olaMin:1.3, olaMax:1.7, olaDir:"noroeste",
   olaFuente:"DHN · pronóstico costero, 7 a. m. a 7 p. m.",
-  periodo:9.8, periodoSpot:"Redondo",
-  periodoFuente:"WaveSearch · Redondo, 6:01 a. m.",
+  periodo:9.0, periodoSpot:"Redondo",
+  periodoFuente:"WaveSearch · Redondo, 3:12 a. m.",
   vientoMin:6, vientoMax:16, vientoTxt:"sur-suroeste, gira al sur por la tarde",
   vientoFuente:"DHN · tramo 8° a 13° S, 7 a. m. a 7 p. m.",
   agua:25.5, aguaTxt:"Callao, promedio del 24 dic",
@@ -608,13 +608,13 @@ var AVISOS = [
    url:"https://www.dhn.mil.pe/portal/avisos-especiales/5384"}
 ];
 var MAREAS = [
-  {d:[2026,12,25], m:[["baja",1,1,"0,28"],["alta",5,49,"0,62"],["baja",11,58,"−0,07"],["alta",19,13,"1,15"]]},
   {d:[2026,12,26], m:[["baja",1,54,"0,26"],["alta",6,48,"0,60"],["baja",12,49,"−0,03"],["alta",20,2,"1,13"]]},
   {d:[2026,12,27], m:[["baja",2,49,"0,24"],["alta",7,50,"0,59"],["baja",13,42,"0,04"],["alta",20,52,"1,08"]]},
   {d:[2026,12,28], m:[["baja",3,44,"0,22"],["alta",8,57,"0,58"],["baja",14,38,"0,14"],["alta",21,41,"1,01"]]},
   {d:[2026,12,29], m:[["baja",4,39,"0,21"],["alta",10,13,"0,58"],["baja",15,39,"0,24"],["alta",22,32,"0,93"]]},
   {d:[2026,12,30], m:[["baja",5,34,"0,19"],["alta",11,37,"0,61"],["baja",16,53,"0,34"],["alta",23,23,"0,83"]]},
-  {d:[2026,12,31], m:[["baja",6,27,"0,18"],["alta",13,3,"0,66"]]}
+  {d:[2026,12,31], m:[["baja",6,27,"0,18"],["alta",13,3,"0,66"]]},
+  {d:[2027,1,1], m:[["alta",0,12,"0,74"],["baja",7,12,"0,16"],["alta",14,17,"0,74"],["baja",20,0,"0,46"]]}
 ];
 
 function num(x){ return String(x).replace(".", ","); }
