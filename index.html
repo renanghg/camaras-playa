@@ -275,6 +275,14 @@ html[data-theme="oscuro"] .veredicto.no h2{color:#f87171}
 }
 .btn.sec{background:var(--chip);color:var(--texto);border:1px solid var(--borde)}
 
+
+.mar-dato.corrientes{grid-column:1/-1}
+.corrientes-nota{margin:0 0 10px;font-size:.76rem;color:var(--gris);line-height:1.5}
+.corrientes-marco{border-radius:14px;overflow:hidden;background:var(--chip);border:1px solid var(--borde);display:flex;align-items:center;justify-content:center;min-height:180px}
+.corrientes-btn{border:1px solid var(--acento);background:var(--acento-suave);color:var(--acento-fuerte);font-family:var(--sans);font-weight:700;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;padding:13px 22px;border-radius:999px;cursor:pointer}
+.corrientes-marco iframe{display:block;width:100%;height:520px;border:0}
+.corrientes-pie{margin:9px 0 0;font-size:.7rem;color:var(--gris)}
+
 /* ---------- Tipografía editorial ---------- */
 .fila-titulo h1{font-family:var(--display);font-weight:400;font-size:2.15rem;letter-spacing:-.01em;line-height:1}
 #sub{font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--gris);margin-top:5px}
@@ -353,6 +361,12 @@ html[data-theme="oscuro"] .veredicto.no h2{color:#f87171}
       <p class="prox-marea" id="proxMarea">—</p>
       <div class="mareas-semana" id="mareasSemana"></div>
       <p class="mareas-pie">La altura se mide desde el nivel medio del mar. Verifica la predicción con la <a href="https://www.dhn.mil.pe/app/mareas/index.php?f=" target="_blank" rel="noopener">tabla oficial de mareas de la DHN</a>, que no se pudo leer para esta página.</p>
+    </article>
+    <article class="mar-dato corrientes">
+      <h3>Corrientes</h3>
+      <p class="corrientes-nota"><b>Pronóstico, no medición.</b> La hora que muestra el mapa es la del modelo, no una lectura del mar de ahora.</p>
+      <div class="corrientes-marco" id="corrientesMarco"><button class="corrientes-btn" id="corrientesBtn">Ver corrientes</button></div>
+      <p class="corrientes-pie">Capa de corrientes en la superficie, costa de Lima · mapa de <a href="https://www.windy.com/-Currents-currents?currents,-12.05,-77.15,7" target="_blank" rel="noopener">www.windy.com</a></p>
     </article>
   </div>
 </section>
@@ -724,6 +738,9 @@ $("vistaBtnHoy").addEventListener("click",function(){cambiarVista("hoy");});
 $("vistaBtnCamaras").addEventListener("click",function(){cambiarVista("camaras");});
 $("vistaBtnMareas").addEventListener("click",function(){cambiarVista("mareas");});
 
+$("corrientesBtn").addEventListener("click", function(){
+  $("corrientesMarco").innerHTML = '<iframe title="Corrientes en la costa de Lima (pronóstico)" src="https://embed.windy.com/embed2.html?lat=-12.05&lon=-77.15&detailLat=-12.05&detailLon=-77.15&width=390&height=520&zoom=7&level=surface&overlay=currents&product=ecmwf&calendar=now&type=map&location=coordinates&metricWind=kt&metricTemp=%C2%B0C&radarRange=-1" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allow="fullscreen"></iframe>';
+});
 pintarHoy(); pintarMareas(); pintarAvisos(); pintar();
 setInterval(function(){ pintarHoy(); pintarMareas(); pintarAvisos(); }, 60000);
 </script>
