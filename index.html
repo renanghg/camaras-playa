@@ -332,12 +332,12 @@ html[data-theme="oscuro"] .veredicto.no h2{color:#f87171}
 
 <section id="vistaMareas" class="panel-mar" hidden aria-label="Mareas del Callao">
   <h2>Mareas del Callao</h2>
-  <p class="metadato">Predicción no oficial de Meteo Consult · revisada el 27 dic, 3:07 p. m.</p>
+  <p class="metadato">Tabla oficial de la DHN para el Callao, del 27 al 31 de diciembre · 1 y 2 de enero: predicción de Meteo Consult · revisada el 27 dic, 6:02 p. m.</p>
   <div class="mar-rejilla">
     <article class="mar-dato mareas-tarjeta">
       <p class="prox-marea" id="proxMarea">—</p>
       <div class="mareas-semana" id="mareasSemana"></div>
-      <p class="mareas-pie">La altura se mide desde el nivel medio del mar. Hoy no se pudo leer la tabla oficial de la DHN: los datos de arriba son la predicción de Meteo Consult, no la tabla oficial. <a href="https://www.dhn.mil.pe/app/mareas/index.php?f=" target="_blank" rel="noopener">Ver la tabla oficial de la DHN ↗</a></p>
+      <p class="mareas-pie">La altura se mide desde el nivel medio del mar. Del 27 al 31 de diciembre los datos son la tabla oficial de la DHN. El 1 y 2 de enero son predicción de Meteo Consult, porque la DHN todavía no publica enero. <a href="https://www.dhn.mil.pe/app/mareas/index.php?f=" target="_blank" rel="noopener">Ver la tabla oficial de la DHN ↗</a></p>
     </article>
     <article class="mar-dato corrientes">
       <h3>Corrientes</h3>
@@ -585,7 +585,7 @@ setInterval(function(){
 
 /* ---------- Datos del día (resumen manual, se revisa a mano) ---------- */
 var HOY = {
-  fecha:"27 dic 2026", revisado:"3:07 p. m.",
+  fecha:"27 dic 2026", revisado:"6:02 p. m.",
   olaMin:1.1, olaMax:1.6, olaDir:"noroeste",
   olaFuente:"DHN · pronóstico costero, 7 a. m. a 7 p. m.",
   periodo:8.7, periodoSpot:"Redondo",
@@ -603,21 +603,22 @@ var AVISOS = [
    url:"https://www.dhn.mil.pe/portal/avisos-especiales/5384"}
 ];
 var MAREAS = [
-  {d:[2026,12,27], m:[["baja",2,49,"0,24"],["alta",7,50,"0,59"],["baja",13,42,"0,04"],["alta",20,52,"1,08"]]},
-  {d:[2026,12,28], m:[["baja",3,44,"0,22"],["alta",8,57,"0,58"],["baja",14,38,"0,14"],["alta",21,41,"1,01"]]},
-  {d:[2026,12,29], m:[["baja",4,39,"0,21"],["alta",10,13,"0,58"],["baja",15,39,"0,24"],["alta",22,32,"0,93"]]},
-  {d:[2026,12,30], m:[["baja",5,34,"0,19"],["alta",11,37,"0,61"],["baja",16,53,"0,34"],["alta",23,23,"0,83"]]},
-  {d:[2026,12,31], m:[["baja",6,27,"0,18"],["alta",13,3,"0,66"]]},
-  {d:[2027,1,1], m:[["alta",0,12,"0,74"],["baja",7,12,"0,16"],["alta",14,17,"0,74"],["baja",20,0,"0,46"]]},
-  {d:[2027,1,2], m:[["alta",1,7,"0,66"],["baja",7,59,"0,15"],["alta",15,18,"0,81"],["baja",21,29,"0,45"]]}
+  {d:[2026,12,27], f:"dhn", m:[["baja",2,57,"0,25"],["alta",8,7,"0,57"],["baja",13,53,"0,06"],["alta",20,56,"1,07"]]},
+  {d:[2026,12,28], f:"dhn", m:[["baja",3,53,"0,23"],["alta",9,12,"0,57"],["baja",14,48,"0,14"],["alta",21,44,"1,00"]]},
+  {d:[2026,12,29], f:"dhn", m:[["baja",4,47,"0,21"],["alta",10,21,"0,58"],["baja",15,46,"0,25"],["alta",22,32,"0,92"]]},
+  {d:[2026,12,30], f:"dhn", m:[["baja",5,36,"0,19"],["alta",11,38,"0,60"],["baja",16,53,"0,35"],["alta",23,19,"0,82"]]},
+  {d:[2026,12,31], f:"dhn", m:[["baja",6,21,"0,18"],["alta",13,2,"0,66"],["baja",18,16,"0,43"]]},
+  {d:[2027,1,1], f:"mc", m:[["alta",0,12,"0,74"],["baja",7,12,"0,16"],["alta",14,17,"0,74"],["baja",20,0,"0,46"]]},
+  {d:[2027,1,2], f:"mc", m:[["alta",1,7,"0,66"],["baja",7,59,"0,15"],["alta",15,18,"0,81"],["baja",21,29,"0,45"]]}
 ];
+
 
 function num(x){ return String(x).replace(".", ","); }
 function mareaHora(h,m){ var ap = h>=12?"p. m.":"a. m."; var hh=h%12; if(hh===0) hh=12; return hh+":"+(m<10?"0"+m:m)+" "+ap; }
 function mareaDiaTxt(d){ var ds=["dom","lun","mar","mié","jue","vie","sáb"]; var ms=["ene","feb","mar","abr","may","jun","jul","ago","set","oct","nov","dic"]; var f=new Date(Date.UTC(d[0],d[1]-1,d[2])); return ds[f.getUTCDay()]+" "+d[2]+" "+ms[d[1]-1]; }
 function mareaMs(d,h,m){ return Date.UTC(d[0],d[1]-1,d[2],h,m)+5*3600000; }
 function hoyLima(){ var t=new Date(Date.now()-5*3600000); return [t.getUTCFullYear(),t.getUTCMonth()+1,t.getUTCDate()]; }
-function todasMareas(){ var o=[]; MAREAS.forEach(function(d){ d.m.forEach(function(t){ o.push({d:d.d,t:t,ms:mareaMs(d.d,t[1],t[2])}); }); }); return o; }
+function todasMareas(){ var o=[]; MAREAS.forEach(function(d){ d.m.forEach(function(t){ o.push({d:d.d,t:t,ms:mareaMs(d.d,t[1],t[2]),f:d.f||"mc"}); }); }); return o; }
 function proximaMarea(tipo){ var ahora=Date.now(); var l=todasMareas().filter(function(x){return x.t[0]===tipo && x.ms>=ahora;}); l.sort(function(a,b){return a.ms-b.ms;}); return l[0]||null; }
 function cuandoTexto(d){ var h=hoyLima(), hoyMs=Date.UTC(h[0],h[1]-1,h[2]), diaMs=Date.UTC(d[0],d[1]-1,d[2]); if(diaMs===hoyMs) return "hoy"; if(diaMs===hoyMs+86400000) return "mañana"; return "el "+mareaDiaTxt(d); }
 function avisosVigentes(){ var a=Date.now(); return AVISOS.filter(function(x){ return a>=Date.parse(x.desde) && a<Date.parse(x.hasta); }); }
@@ -680,7 +681,7 @@ function pintarHoy(){
   html+=isla(num(HOY.periodo)+" s","periodo","Ola con fuerza. Dato de "+HOY.periodoSpot+", no de toda la costa.<br>"+HOY.periodoFuente);
   html+=isla(HOY.vientoMin+"–"+HOY.vientoMax,"nudos","Viento "+HOY.vientoTxt+".<br>"+HOY.vientoFuente);
   html+=isla(num(HOY.agua)+" °C","agua",HOY.aguaTxt+".<br>"+HOY.aguaFuente);
-  html+=isla(pa?mareaHora(pa.t[1],pa.t[2]):"—", pa?(pa.t[0]==="alta"?"pleamar":"bajamar"):"marea", pa?(pa.t[3]+" m · "+cuandoTexto(pa.d)+". Meteo Consult, predicción no oficial. Tabla completa en «Mareas»."):"Sin dato de marea.");
+  html+=isla(pa?mareaHora(pa.t[1],pa.t[2]):"—", pa?(pa.t[0]==="alta"?"pleamar":"bajamar"):"marea", pa?(pa.t[3]+" m · "+cuandoTexto(pa.d)+". "+(pa.f==="dhn"?"Tabla oficial de la DHN.":"Meteo Consult, predicción no oficial.")+" Tabla completa en «Mareas»."):"Sin dato de marea.");
   av.forEach(function(a){
     html+=isla("⚠ "+a.n, a.tipo.toLowerCase(), "<b>Zona:</b> "+a.zona+"<br><b>Vigencia:</b> "+a.vigencia+"<br>"+a.que+'<br><a href="'+a.url+'" target="_blank" rel="noopener">Aviso oficial ↗</a>', "isla-aviso");
   });
