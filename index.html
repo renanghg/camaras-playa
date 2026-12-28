@@ -333,12 +333,12 @@ html[data-theme="oscuro"] .veredicto.no h2{color:#f87171}
 
 <section id="vistaMareas" class="panel-mar" hidden aria-label="Mareas del Callao">
   <h2>Mareas del Callao</h2>
-  <p class="metadato">Tabla oficial de la DHN para el Callao, del 27 al 31 de diciembre · 1 y 2 de enero: predicción de Meteo Consult · revisada el 27 dic, 6:02 p. m.</p>
+  <p class="metadato">Tabla oficial de la DHN para el Callao, del 28 al 31 de diciembre · 1, 2 y 3 de enero: predicción de Meteo Consult · revisada el 28 dic, 6:16 a. m.</p>
   <div class="mar-rejilla">
     <article class="mar-dato mareas-tarjeta">
       <p class="prox-marea" id="proxMarea">—</p>
       <div class="mareas-semana" id="mareasSemana"></div>
-      <p class="mareas-pie">La altura se mide desde el nivel medio del mar. Del 27 al 31 de diciembre los datos son la tabla oficial de la DHN. El 1 y 2 de enero son predicción de Meteo Consult, porque la DHN todavía no publica enero. <a href="https://www.dhn.mil.pe/app/mareas/index.php?f=" target="_blank" rel="noopener">Ver la tabla oficial de la DHN ↗</a></p>
+      <p class="mareas-pie">La altura se mide desde el nivel medio del mar. Del 28 al 31 de diciembre los datos son la tabla oficial de la DHN. El 1, 2 y 3 de enero son predicción de Meteo Consult, porque la DHN todavía no publica enero. <a href="https://www.dhn.mil.pe/app/mareas/index.php?f=" target="_blank" rel="noopener">Ver la tabla oficial de la DHN ↗</a></p>
     </article>
     <article class="mar-dato corrientes">
       <h3>Corrientes</h3>
@@ -586,14 +586,14 @@ setInterval(function(){
 
 /* ---------- Datos del día (resumen manual, se revisa a mano) ---------- */
 var HOY = {
-  fecha:"27 dic 2026", revisado:"6:02 p. m.",
-  olaMin:1.1, olaMax:1.6, olaDir:"noroeste",
+  fecha:"28 dic 2026", revisado:"6:16 a. m.",
+  olaMin:0.9, olaMax:1.5, olaDir:"noroeste",
   olaFuente:"DHN · pronóstico costero, 7 a. m. a 7 p. m.",
-  periodo:8.7, periodoSpot:"Redondo",
-  periodoFuente:"WaveSearch · Redondo, 3:14 a. m.",
-  vientoMin:6, vientoMax:16, vientoTxt:"sur-suroeste, gira al sur por la tarde",
+  periodo:9.0, periodoSpot:"Redondo",
+  periodoFuente:"WaveSearch · Redondo, 12:01 a. m.",
+  vientoMin:6, vientoMax:18, vientoTxt:"sur-suroeste, gira al sur y sube por la tarde",
   vientoFuente:"DHN · tramo 8° a 13° S, 7 a. m. a 7 p. m.",
-  agua:26.0, aguaTxt:"Callao, promedio del 26 dic",
+  agua:25.6, aguaTxt:"Callao, promedio del 27 dic",
   aguaFuente:"DHN · temperatura superficial del mar"
 };
 var AVISOS = [
@@ -604,14 +604,15 @@ var AVISOS = [
    url:"https://www.dhn.mil.pe/portal/avisos-especiales/5384"}
 ];
 var MAREAS = [
-  {d:[2026,12,27], f:"dhn", m:[["baja",2,57,"0,25"],["alta",8,7,"0,57"],["baja",13,53,"0,06"],["alta",20,56,"1,07"]]},
   {d:[2026,12,28], f:"dhn", m:[["baja",3,53,"0,23"],["alta",9,12,"0,57"],["baja",14,48,"0,14"],["alta",21,44,"1,00"]]},
   {d:[2026,12,29], f:"dhn", m:[["baja",4,47,"0,21"],["alta",10,21,"0,58"],["baja",15,46,"0,25"],["alta",22,32,"0,92"]]},
   {d:[2026,12,30], f:"dhn", m:[["baja",5,36,"0,19"],["alta",11,38,"0,60"],["baja",16,53,"0,35"],["alta",23,19,"0,82"]]},
   {d:[2026,12,31], f:"dhn", m:[["baja",6,21,"0,18"],["alta",13,2,"0,66"],["baja",18,16,"0,43"]]},
   {d:[2027,1,1], f:"mc", m:[["alta",0,12,"0,74"],["baja",7,12,"0,16"],["alta",14,17,"0,74"],["baja",20,0,"0,46"]]},
-  {d:[2027,1,2], f:"mc", m:[["alta",1,7,"0,66"],["baja",7,59,"0,15"],["alta",15,18,"0,81"],["baja",21,29,"0,45"]]}
+  {d:[2027,1,2], f:"mc", m:[["alta",1,7,"0,66"],["baja",7,59,"0,15"],["alta",15,18,"0,81"],["baja",21,29,"0,45"]]},
+  {d:[2027,1,3], f:"mc", m:[["alta",2,3,"0,61"],["baja",8,42,"0,13"],["alta",16,8,"0,88"],["baja",22,37,"0,43"]]}
 ];
+
 
 
 function num(x){ return String(x).replace(".", ","); }
