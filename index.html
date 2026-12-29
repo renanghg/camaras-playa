@@ -334,12 +334,12 @@ html[data-theme="oscuro"] .veredicto.no h2{color:#f87171}
 
 <section id="vistaMareas" class="panel-mar" hidden aria-label="Mareas del Callao">
   <h2>Mareas del Callao</h2>
-  <p class="metadato">Tabla oficial de la DHN para el Callao, del 28 al 31 de diciembre · 1, 2 y 3 de enero: predicción de Meteo Consult · revisada el 28 dic, 6:16 p. m.</p>
+  <p class="metadato">Tabla oficial de la DHN para el Callao, del 29 al 31 de diciembre · 1 al 4 de enero: predicción de Meteo Consult · revisada el 29 dic, 6:16 a. m.</p>
   <div class="mar-rejilla">
     <article class="mar-dato mareas-tarjeta">
       <p class="prox-marea" id="proxMarea">—</p>
       <div class="mareas-semana" id="mareasSemana"></div>
-      <p class="mareas-pie">La altura se mide desde el nivel medio del mar. Del 28 al 31 de diciembre los datos son la tabla oficial de la DHN. El 1, 2 y 3 de enero son predicción de Meteo Consult, porque la DHN todavía no publica enero. <a href="https://www.dhn.mil.pe/app/mareas/index.php?f=" target="_blank" rel="noopener">Ver la tabla oficial de la DHN ↗</a></p>
+      <p class="mareas-pie">La altura se mide desde el nivel medio del mar. Del 29 al 31 de diciembre los datos son la tabla oficial de la DHN. El 1 al 4 de enero son predicción de Meteo Consult, porque la DHN todavía no publica enero. <a href="https://www.dhn.mil.pe/app/mareas/index.php?f=" target="_blank" rel="noopener">Ver la tabla oficial de la DHN ↗</a></p>
     </article>
     <article class="mar-dato corrientes">
       <h3>Corrientes</h3>
@@ -587,33 +587,28 @@ setInterval(function(){
 
 /* ---------- Datos del día (resumen manual, se revisa a mano) ---------- */
 var HOY = {
-  fecha:"28 dic 2026", revisado:"6:16 p. m.",
-  olaMin:0.9, olaMax:1.5, olaDir:"noroeste",
+  fecha:"29 dic 2026", revisado:"6:16 a. m.",
+  olaMin:0.9, olaMax:1.4, olaDir:"noroeste",
   olaFuente:"DHN · pronóstico costero, 7 a. m. a 7 p. m.",
-  periodo:9.7, periodoSpot:"Redondo",
-  periodoFuente:"WaveSearch · Redondo, 9:00 a. m.",
+  periodo:9.5, periodoSpot:"Redondo",
+  periodoFuente:"WaveSearch · Redondo, 9:01 p. m.",
   vientoManMin:6, vientoManMax:16, vientoTarMax:18,
   vientoTxt:"sur-suroeste, gira al sur por la tarde",
   vientoFuente:"DHN · tramo 8° a 13° S, 7 a. m. a 7 p. m.",
-  agua:25.6, aguaTxt:"Callao, promedio del 27 dic",
+  agua:26.0, aguaTxt:"Callao, promedio del 28 dic",
   aguaFuente:"DHN · temperatura superficial del mar"
 };
-var AVISOS = [
-  {n:"57-26", tipo:"Oleaje anómalo", desde:"2026-12-27T00:00:00-05:00", hasta:"2026-12-29T00:00:00-05:00",
-   zona:"Litoral centro, de Salaverry a San Juan de Marcona. Lima y Callao están dentro.",
-   vigencia:"Del 27 al 28 de diciembre. En Lima el mar vuelve a lo normal desde la noche del domingo 27.",
-   que:"Sigue el oleaje anómalo del noroeste, más suave que el 56-26 y bajando. Con luna llena y el nivel del mar alto por El Niño, la pleamar puede entrar más en la arena.",
-   url:"https://www.dhn.mil.pe/portal/avisos-especiales/5384"}
-];
+var AVISOS = [];
 var MAREAS = [
-  {d:[2026,12,28], f:"dhn", m:[["baja",3,53,"0,23"],["alta",9,12,"0,57"],["baja",14,48,"0,14"],["alta",21,44,"1,00"]]},
   {d:[2026,12,29], f:"dhn", m:[["baja",4,47,"0,21"],["alta",10,21,"0,58"],["baja",15,46,"0,25"],["alta",22,32,"0,92"]]},
   {d:[2026,12,30], f:"dhn", m:[["baja",5,36,"0,19"],["alta",11,38,"0,60"],["baja",16,53,"0,35"],["alta",23,19,"0,82"]]},
   {d:[2026,12,31], f:"dhn", m:[["baja",6,21,"0,18"],["alta",13,2,"0,66"],["baja",18,16,"0,43"]]},
   {d:[2027,1,1], f:"mc", m:[["alta",0,12,"0,74"],["baja",7,12,"0,16"],["alta",14,17,"0,74"],["baja",20,0,"0,46"]]},
   {d:[2027,1,2], f:"mc", m:[["alta",1,7,"0,66"],["baja",7,59,"0,15"],["alta",15,18,"0,81"],["baja",21,29,"0,45"]]},
-  {d:[2027,1,3], f:"mc", m:[["alta",2,3,"0,61"],["baja",8,42,"0,13"],["alta",16,8,"0,88"],["baja",22,37,"0,43"]]}
+  {d:[2027,1,3], f:"mc", m:[["alta",2,3,"0,61"],["baja",8,42,"0,13"],["alta",16,8,"0,88"],["baja",22,37,"0,43"]]},
+  {d:[2027,1,4], f:"mc", m:[["alta",2,56,"0,57"],["baja",9,22,"0,12"],["alta",16,49,"0,92"],["baja",23,28,"0,41"]]}
 ];
+
 
 
 
