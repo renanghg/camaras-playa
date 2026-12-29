@@ -334,7 +334,7 @@ html[data-theme="oscuro"] .veredicto.no h2{color:#f87171}
 
 <section id="vistaMareas" class="panel-mar" hidden aria-label="Mareas del Callao">
   <h2>Mareas del Callao</h2>
-  <p class="metadato">Tabla oficial de la DHN para el Callao, del 29 al 31 de diciembre · 1 al 4 de enero: predicción de Meteo Consult · revisada el 29 dic, 6:16 a. m.</p>
+  <p class="metadato">Tabla oficial de la DHN para el Callao, del 29 al 31 de diciembre · 1 al 4 de enero: predicción de Meteo Consult · revisada el 29 dic, 12:08 p. m.</p>
   <div class="mar-rejilla">
     <article class="mar-dato mareas-tarjeta">
       <p class="prox-marea" id="proxMarea">—</p>
@@ -587,18 +587,24 @@ setInterval(function(){
 
 /* ---------- Datos del día (resumen manual, se revisa a mano) ---------- */
 var HOY = {
-  fecha:"29 dic 2026", revisado:"6:16 a. m.",
+  fecha:"29 dic 2026", revisado:"12:08 p. m.",
   olaMin:0.9, olaMax:1.4, olaDir:"noroeste",
   olaFuente:"DHN · pronóstico costero, 7 a. m. a 7 p. m.",
-  periodo:9.5, periodoSpot:"Redondo",
-  periodoFuente:"WaveSearch · Redondo, 9:01 p. m.",
+  periodo:9.6, periodoSpot:"Redondo",
+  periodoFuente:"WaveSearch · Redondo, 3:01 a. m.",
   vientoManMin:6, vientoManMax:16, vientoTarMax:18,
   vientoTxt:"sur-suroeste, gira al sur por la tarde",
   vientoFuente:"DHN · tramo 8° a 13° S, 7 a. m. a 7 p. m.",
   agua:26.0, aguaTxt:"Callao, promedio del 28 dic",
   aguaFuente:"DHN · temperatura superficial del mar"
 };
-var AVISOS = [];
+var AVISOS = [
+  {n:"58-26", tipo:"Oleaje anómalo", desde:"2026-12-30T00:00:00-05:00", hasta:"2027-01-04T00:00:00-05:00",
+   zona:"Litoral centro, de Salaverry a San Juan de Marcona. Lima y Callao están dentro.",
+   vigencia:"Del 30 de diciembre al 3 de enero. En Lima llega oleaje ligero desde la noche del 30 y gira al noroeste desde la tarde del 2.",
+   que:"Oleaje anómalo ligero del suroeste. Con el nivel del mar alto por El Niño, en pleamar el agua puede entrar más en las playas abiertas.",
+   url:"https://www.dhn.mil.pe/portal/avisos-especiales/5385"}
+];
 var MAREAS = [
   {d:[2026,12,29], f:"dhn", m:[["baja",4,47,"0,21"],["alta",10,21,"0,58"],["baja",15,46,"0,25"],["alta",22,32,"0,92"]]},
   {d:[2026,12,30], f:"dhn", m:[["baja",5,36,"0,19"],["alta",11,38,"0,60"],["baja",16,53,"0,35"],["alta",23,19,"0,82"]]},
