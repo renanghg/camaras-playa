@@ -334,12 +334,12 @@ html[data-theme="oscuro"] .veredicto.no h2{color:#f87171}
 
 <section id="vistaMareas" class="panel-mar" hidden aria-label="Mareas del Callao">
   <h2>Mareas del Callao</h2>
-  <p class="metadato">Tabla oficial de la DHN para el Callao, del 31 de diciembre · 1 al 6 de enero: predicción de Meteo Consult · revisada el 31 dic, 6:20 a. m.</p>
+  <p class="metadato">Tabla oficial de la DHN para el Callao, del 31 de diciembre al 6 de enero · revisada el 31 dic, 6:20 p. m.</p>
   <div class="mar-rejilla">
     <article class="mar-dato mareas-tarjeta">
       <p class="prox-marea" id="proxMarea">—</p>
       <div class="mareas-semana" id="mareasSemana"></div>
-      <p class="mareas-pie">La altura se mide desde el nivel medio del mar. El 31 de diciembre los datos son la tabla oficial de la DHN. El 1 al 6 de enero son predicción de Meteo Consult, porque la DHN todavía no publica enero. <a href="https://www.dhn.mil.pe/app/mareas/index.php?f=" target="_blank" rel="noopener">Ver la tabla oficial de la DHN ↗</a></p>
+      <p class="mareas-pie">La altura se mide desde el nivel medio del mar. Los siete días son la tabla oficial de la DHN, que ya publicó enero. <a href="https://www.dhn.mil.pe/app/mareas/index.php?f=" target="_blank" rel="noopener">Ver la tabla oficial de la DHN ↗</a></p>
     </article>
     <article class="mar-dato corrientes">
       <h3>Corrientes</h3>
@@ -587,11 +587,11 @@ setInterval(function(){
 
 /* ---------- Datos del día (resumen manual, se revisa a mano) ---------- */
 var HOY = {
-  fecha:"31 dic 2026", revisado:"3:15 p. m.",
+  fecha:"31 dic 2026", revisado:"6:20 p. m.",
   olaMin:1.2, olaMax:2.0, olaDir:"suroeste",
   olaFuente:"DHN · boletín del 30 dic, 8:15 p. m. · ventana 7 a. m. a 7 p. m.",
   periodo:11, periodoSpot:"Redondo",
-  periodoFuente:"WaveSearch · Redondo, 12:01 p. m.",
+  periodoFuente:"WaveSearch · Redondo, 3:00 p. m.",
   vientoManMin:6, vientoManMax:16, vientoTarMax:18,
   vientoTxt:"sur-suroeste, gira al sur por la tarde",
   vientoFuente:"DHN · tramo 8° a 13° S, 7 a. m. a 7 p. m.",
@@ -607,12 +607,12 @@ var AVISOS = [
 ];
 var MAREAS = [
   {d:[2026,12,31], f:"dhn", m:[["baja",6,21,"0,18"],["alta",13,2,"0,66"],["baja",18,16,"0,43"]]},
-  {d:[2027,1,1], f:"mc", m:[["alta",0,12,"0,74"],["baja",7,12,"0,16"],["alta",14,17,"0,74"],["baja",20,0,"0,46"]]},
-  {d:[2027,1,2], f:"mc", m:[["alta",1,7,"0,66"],["baja",7,59,"0,15"],["alta",15,18,"0,81"],["baja",21,29,"0,45"]]},
-  {d:[2027,1,3], f:"mc", m:[["alta",2,3,"0,61"],["baja",8,42,"0,13"],["alta",16,8,"0,88"],["baja",22,37,"0,43"]]},
-  {d:[2027,1,4], f:"mc", m:[["alta",2,56,"0,57"],["baja",9,22,"0,12"],["alta",16,49,"0,92"],["baja",23,28,"0,41"]]},
-  {d:[2027,1,5], f:"mc", m:[["alta",3,43,"0,55"],["baja",9,59,"0,11"],["alta",17,25,"0,96"]]},
-  {d:[2027,1,6], f:"mc", m:[["baja",0,8,"0,39"],["alta",4,26,"0,54"],["baja",10,35,"0,10"],["alta",17,59,"0,98"]]}
+  {d:[2027,1,1], f:"dhn", m:[["alta",0,9,"0,72"],["baja",7,4,"0,15"],["alta",14,15,"0,72"],["baja",19,53,"0,45"]]},
+  {d:[2027,1,2], f:"dhn", m:[["alta",1,2,"0,63"],["baja",7,49,"0,14"],["alta",15,15,"0,78"],["baja",21,21,"0,44"]]},
+  {d:[2027,1,3], f:"dhn", m:[["alta",1,58,"0,57"],["baja",8,35,"0,13"],["alta",16,5,"0,84"],["baja",22,27,"0,40"]]},
+  {d:[2027,1,4], f:"dhn", m:[["alta",2,53,"0,54"],["baja",9,22,"0,13"],["alta",16,49,"0,88"],["baja",23,14,"0,37"]]},
+  {d:[2027,1,5], f:"dhn", m:[["alta",3,43,"0,52"],["baja",10,7,"0,12"],["alta",17,29,"0,91"],["baja",23,54,"0,35"]]},
+  {d:[2027,1,6], f:"dhn", m:[["alta",4,29,"0,52"],["baja",10,46,"0,12"],["alta",18,6,"0,93"]]}
 ];
 
 
@@ -655,7 +655,7 @@ function pintarMareas(){
   if(btn) btn.addEventListener("click", function(){ mareasAbierto=!mareasAbierto; pintarMareas(); });
   var p=$("proxMarea");
   if(prox){ p.innerHTML='Próxima marea: <b>'+(prox.t[0]==="alta"?"pleamar":"bajamar")+' '+cuandoTexto(prox.d)+' a las '+mareaHora(prox.t[1],prox.t[2])+'</b> · '+prox.t[3]+' m'; }
-  else { p.innerHTML='<span class="mareas-vencida">La tabla está vencida. Consulta la predicción de hoy en Meteo Consult o la tabla de la DHN.</span>'; }
+  else { p.innerHTML='<span class="mareas-vencida">La tabla está vencida. Consulta la tabla oficial de la DHN.</span>'; }
 }
 
 function evaluar(){
